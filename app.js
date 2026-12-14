@@ -189,3 +189,20 @@ function fiche(o) {
     if (e && e.parentNode) e.parentNode.removeChild(e);
   });
 })();
+
+/* RSVP-mobile */
+(function () {
+  try {
+    var r = window.VOYAGE && window.VOYAGE.reponse;
+    var box = document.querySelector(".rsvp-frame");
+    if (!r || !r.formulaire || !box || document.getElementById("rsvpBtn")) return;
+    var a = document.createElement("a");
+    a.id = "rsvpBtn";
+    a.href = r.formulaire;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Répondre (ouvrir le formulaire)";
+    a.style.cssText = "display:block;text-align:center;margin:0 0 14px;padding:16px 20px;border-radius:999px;background:#c2410c;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none";
+    box.parentNode.insertBefore(a, box);
+  } catch (e) {}
+})();
