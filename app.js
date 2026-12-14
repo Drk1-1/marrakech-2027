@@ -179,15 +179,19 @@ function fiche(o) {
     d.el.innerHTML = '<span style="font-weight:600;margin-right:8px">On la garde ?</span>' +
       '<button type="button" data-v="oui" style="' + btn("", "#15803d", m === "oui") + 'margin-right:8px">👍 Oui · ' + d.oui + '</button>' +
       '<button type="button" data-v="non" style="' + btn("", "#b91c1c", m === "non") + '">👎 Non · ' + d.non + '</button>' +
-      (m ? '<div style="font-size:12px;opacity:.7;margin-top:4px">Vote enregistré, merci !</div>' : '');
+      (m ? '<div style="font-size:12px;opacity:.7;margin-top:4px">Vote enregistré ! Re-clique pour annuler, ou change de réponse.</div>' : '');
     [].slice.call(d.el.querySelectorAll("button")).forEach(function (b) {
       b.addEventListener("click", function () {
-        if (mine(d.k)) return;
         var c = b.getAttribute("data-v");
-        save(d.k, c);
-        if (c === "oui") d.oui++; else d.non++;
+        var old = mine(d.k);
+        function undo(x) { if (x === "oui") { d.oui = Math.max(0, d.oui - 1); hit(d.k + "O"); } else { d.non = Math.max(0, d.non - 1); hit(d.k + "N"); } }
+        if (old === c) { undo(old); save(d.k, ""); }
+        else {
+          if (old) undo(old);
+          save(d.k, c);
+          if (c === "oui") { d.oui++; hit(d.k + "o"); } else { d.non++; hit(d.k + "n"); }
+        }
         draw(d); rank(window.__votes);
-        hit(d.k + (c === "oui" ? "o" : "n"));
       });
     });
   }
@@ -217,7 +221,7 @@ function fiche(o) {
       var nom = el.getAttribute("data-n"), k = h(nom);
       var d = { el: el, nom: nom, k: k, oui: 0, non: 0 };
       data.push(d); draw(d);
-      Promise.all([get(k + "o"), get(k + "n")]).then(function (r) { d.oui = r[0]; d.non = r[1]; draw(d); rank(data); });
+      Promise.all([get(k + "o"), get(k + "n"), get(k + "O"), get(k + "N")]).then(function (r) { d.oui = Math.max(0, r[0] - r[2]); d.non = Math.max(0, r[1] - r[3]); draw(d); rank(data); });
     });
     rank(data);
   }
