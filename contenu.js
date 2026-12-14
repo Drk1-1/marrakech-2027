@@ -185,18 +185,18 @@ window.VOYAGE = {
      tiktok = mots de la recherche TikTok. prix = estimation par personne (0 = gratuit).
      coche = cochée par défaut dans le budget. */
   activites: {
-    intro: "Pour voir à quoi ça ressemble en vrai : chaque carte ouvre des vidéos TikTok de l'activité.",
-    note: "Les liens ouvrent une recherche TikTok : les vidéos proposées changent avec le temps.",
+    intro: "",
+    note: "",
     liste: [
-      { nom: "Souks de la médina", texte: "Ruelles, épices, artisans : le cœur de Marrakech.", tiktok: "souks médina Marrakech", prix: 0, coche: true },
-      { nom: "Place Jemaa el-Fna le soir", texte: "Stands, musiciens, conteurs : la place s'anime à la nuit.", tiktok: "Jemaa el Fna nuit", prix: 0, coche: true },
-      { nom: "Dîner sur un rooftop", texte: "Vue sur la médina au coucher du soleil.", tiktok: "rooftop Marrakech", prix: 30, coche: true },
-      { nom: "Jardin Majorelle", texte: "Le bleu Majorelle, les cactus et le quartier Guéliz.", tiktok: "Jardin Majorelle", prix: 17, coche: true },
-      { nom: "Vallée de l'Ourika", texte: "Montagne, cascades et air frais à une heure de la ville, en excursion avec chauffeur.", tiktok: "vallée Ourika cascades", prix: 30, coche: true },
-      { nom: "Hammam et spa", texte: "Gommage au savon noir et détente en petits groupes.", tiktok: "hammam Marrakech", prix: 40, coche: true },
-      { nom: "Désert d'Agafay", texte: "Transfert, coucher de soleil, dîner et nuit sous tente.", tiktok: "désert Agafay camp", prix: 90, coche: true },
-      { nom: "Quad ou dromadaire à Agafay", texte: "En option, avant le dîner au camp.", tiktok: "quad Agafay", prix: 40, coche: false },
-      { nom: "Accrobranche dans l'Atlas", texte: "Parcours dans les arbres et tyroliennes au pied de l'Atlas, par exemple aux Terres d'Amanar (~45 min de Marrakech). Proposé, à voter.", tiktok: "accrobranche Marrakech", prix: 35, coche: false }
+      { nom: "Souks de la médina", texte: "Ruelles, épices, artisans : le cœur de Marrakech.",prix: 0, coche: true },
+      { nom: "Place Jemaa el-Fna le soir", texte: "Stands, musiciens, conteurs : la place s'anime à la nuit.",prix: 0, coche: true },
+      { nom: "Dîner sur un rooftop", texte: "Vue sur la médina au coucher du soleil.",prix: 30, coche: true },
+      { nom: "Jardin Majorelle", texte: "Le bleu Majorelle, les cactus et le quartier Guéliz.",prix: 17, coche: true },
+      { nom: "Vallée de l'Ourika", texte: "Montagne, cascades et air frais, en excursion avec chauffeur.",prix: 30, coche: true },
+      { nom: "Hammam et spa", texte: "Gommage au savon noir et détente en petits groupes.",prix: 40, coche: true },
+      { nom: "Désert d'Agafay", texte: "Transfert, coucher de soleil, dîner et nuit sous tente.",prix: 90, coche: true },
+      { nom: "Quad ou dromadaire à Agafay", texte: "En option, avant le dîner au camp.",prix: 40, coche: false },
+      { nom: "Accrobranche dans l'Atlas", texte: "Parcours dans les arbres et tyroliennes au pied de l'Atlas.",prix: 35, coche: false }
     ]
   },
 
