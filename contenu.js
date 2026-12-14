@@ -35,8 +35,8 @@ window.VOYAGE = {
   /* ---------- Villas ----------
      prix = prix total du séjour. alerte = point à vérifier (facultatif). */
   villas: {
-    intro: "2 villas de notre liste Airbnb « Marrakech, Maroc 2027 », libres du 7 au 14 mai 2027, avec piscine et pour plus de 12 personnes. La sélection est en cours de mise à jour. De la moins chère à la plus chère.",
-    aSavoir: "La villa Argan Golf accueille 16 personnes. Villa Izia s'arrête à 14 personnes : elle ne marche que si le groupe reste petit. Les points à vérifier sont signalés en orange sur chaque fiche.",
+    intro: "3 villas de notre liste Airbnb « Marrakech, Maroc 2027 », libres du 7 au 14 mai 2027, avec piscine et pour plus de 12 personnes. La sélection est en cours de mise à jour. De la moins chère à la plus chère.",
+    aSavoir: "Les villas Argan Golf et Prestige accueillent 16 personnes. Villa Izia s'arrête à 14 personnes : elle ne marche que si le groupe reste petit. Les points à vérifier sont signalés en orange sur chaque fiche.",
     note: "Prix « au total » affichés par Airbnb du 7 au 14 mai 2027 (pour 15 voyageurs, ou 14 pour Villa Izia), relevés le 11 décembre 2026 : ils peuvent bouger.",
     liste: [
       { nom: "Villa Izia", badge: "💶 La moins chère", photo: "img/villa-izia.jpg",
@@ -47,7 +47,12 @@ window.VOYAGE = {
       { nom: "Villa de luxe privée à Argan Golf", badge: "⛳ Resort de golf", photo: "img/villa-argan-luxe.jpg",
         tags: ["5 chambres", "16 voyageurs", "Piscine", "Salle de sport"], prix: 3444,
         texte: "Dans un complexe de golf sécurisé, à 10 min du centre et près de l'aéroport. 8 grands lits doubles. 5/5.",
-        lien: "https://www.airbnb.fr/rooms/1813919795109458739?adults=15&check_in=2027-05-07&check_out=2027-05-14" }
+        lien: "https://www.airbnb.fr/rooms/1813919795109458739?adults=15&check_in=2027-05-07&check_out=2027-05-14" },
+      { nom: "Villa Prestige, 9 suites", badge: "🛏️ 9 suites", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1608277397284180770/original/578d0cf6-ff65-49a5-9799-126079d0ea9a.png",
+        tags: ["9 chambres", "16 voyageurs max", "Piscine", "Hammam"], prix: 7020,
+        texte: "Villa moderne de 9 suites avec salle de bain privée, dans le quartier résidentiel de Targa, à 15 min de Guéliz. Grand jardin avec barbecue et piscine. 4,9/5.",
+        alerte: "Hammam en supplément. Conciergerie sur place : vérifier ce qui est compris.",
+        lien: "https://www.airbnb.fr/rooms/1608277397284180770?adults=15&check_in=2027-05-07&check_out=2027-05-14" }
     ]
   },
 
