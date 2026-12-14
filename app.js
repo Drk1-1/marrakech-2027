@@ -57,6 +57,7 @@ function fiche(o) {
       '<div class="body"' + (o.photo ? "" : ' style="padding-top:52px"') + "><h3>" + o.nom + "</h3>" +
       "<div>" + o.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
       "<p>" + o.texte + "</p>" + (o.groupes ? grp(o.groupes) : "") +
+    (o.vote ? '<p style="margin:12px 0 0"><a class="btn-vote" style="display:inline-block;padding:9px 16px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-weight:600" target="_blank" rel="noopener" href="' + o.vote + '">🗳️ Voter pour cette villa</a></p>' : "") +
       (o.alerte ? '<p class="flag">⚠️ ' + o.alerte + "</p>" : "") +
       '<p class="price">' + o.prixTexte + "</p>" +
       '<a class="btn outline" href="' + esc(o.lien) + '" target="_blank" rel="noopener">' + o.bouton + "</a></div></div>";
@@ -67,7 +68,7 @@ function fiche(o) {
   html("villaSavoir", "<b>À savoir avant de choisir :</b> " + V.villas.aSavoir);
   html("villaNote", V.villas.note);
   html("villaListe", V.villas.liste.map(function (v) {
-    return fiche({ nom: v.nom, badge: v.badge, photo: v.photo, tags: v.tags, texte: v.texte, alerte: v.alerte, groupes: v.groupes, lien: v.lien, bouton: "Voir l'annonce",
+    return fiche({ nom: v.nom, badge: v.badge, photo: v.photo, tags: v.tags, texte: v.texte, alerte: v.alerte, groupes: v.groupes, vote: "https://tally.so/r/NqA1WG" + String.fromCharCode(63) + "villa=" + encodeURIComponent(v.nom), lien: v.lien, bouton: "Voir l'annonce",
       prixTexte: eur(v.prix) + ' au total <span style="font-size:.8rem;font-weight:400">· ≈ ' + eur(v.prix / (v.pers || nbPers)) + " / pers. à " + (v.pers || nbPers) + "</span>" });
   }).join(""));
 
