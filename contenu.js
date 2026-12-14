@@ -17,7 +17,7 @@ window.VOYAGE = {
   titre: "Marrakech 2027",
   sousTitre: "Maroc",
   dates: "7 → 14 mai 2027",
-  description: "Une semaine à Marrakech, du 7 au 14 mai 2027, entre amis.",
+  description: "Une semaine à Marrakech, du 7 au 14 mai 2027.",
   depart: "2027-05-07T09:00:00+01:00",           // pour le compte à rebours
   photoAccueil: { src: "img/hero.jpg", alt: "Coucher de soleil sur la médina de Marrakech" },
 
@@ -37,7 +37,7 @@ window.VOYAGE = {
   villas: {
     intro: "14 villas pour le 7 au 14 mai 2027, classées selon la taille du groupe : d'abord pour 10 personnes, puis pour 12, puis pour plus de 12. Sur chaque fiche, le détail pour 10, 12 et plus de 12 personnes.",
     aSavoir: "Le prix d'une villa monte avec le nombre de voyageurs. Regarde la ligne qui correspond à la taille du groupe : ✅ la villa convient, ❌ elle est trop petite. « Prix non relevé » : à vérifier sur l'annonce.",
-    note: "Prix « au total » affichés par Airbnb du 7 au 14 mai 2027, relevés les 11 et 14 décembre 2026 : ils peuvent bouger. Les « Top » viennent de notre liste Airbnb « Marrakech v2 ».",
+    note: "",
     liste: [
       { nom: "Magnifique villa : piscine, hammam & jacuzzi", badge: "👥 Pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1441997579299378688/original/04692b05-bd3e-4d79-8e57-7e297873552f.png",
         tags: ["5 chambres","10 voyageurs max","Piscine","Hammam","Jacuzzi"], prix: 2715, pers: 10,
@@ -252,7 +252,7 @@ window.VOYAGE = {
     { titre: "Venir accompagné", texte: "Tu peux venir avec <b>une personne de plus</b>, à condition qu'elle soit sérieuse et motivée par le voyage, tant qu'on ne dépasse pas <b>18 à 20 personnes</b> au total. Préviens-nous avant de répondre au formulaire, pour qu'on puisse caler la villa et les voitures." },
     { titre: "Voitures", texte: "3 à 5 voitures de 5 places, pas de minibus. Conducteurs de 21 ans et plus, permis depuis au moins 2 ans." },
     { titre: "Vols", texte: "Réservation en mars 2027, chacun de son côté. Vise des horaires proches de ceux du groupe." },
-    { titre: "Dernière soirée", texte: "Le 13 mai : souvenirs, un bon restaurant, et on profite de la villa plutôt que d'enchaîner les activités." }
+    
   ],
 
   /* ---------- Qui vient ? ---------- */
