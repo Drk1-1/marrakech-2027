@@ -227,3 +227,12 @@ function fiche(o) {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+
+/* Retire les textes d'intro de la section villas */
+(function () {
+  ["villaIntro", "villaSavoir"].forEach(function (i) {
+    var e = document.getElementById(i);
+    if (e && e.parentNode) e.parentNode.removeChild(e);
+  });
+})();
