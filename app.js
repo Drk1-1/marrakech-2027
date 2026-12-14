@@ -49,13 +49,14 @@
   }).join(""));
 
   /* ---- Fiches (villas et voitures) ---- */
-  function fiche(o) {
+  function grp(g) { return '<ul style="list-style:none;margin:12px 0 0;padding:0;font-size:.85rem">' + g.map(function (r) { return '<li style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(0,0,0,.1)"><span>' + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("") + "</ul>"; }
+function fiche(o) {
     return '<div class="villa-card">' +
       (o.badge ? '<span class="badge">' + o.badge + "</span>" : "") +
       (o.photo ? '<div class="img"><img src="' + esc(o.photo) + '" loading="lazy" alt="' + esc(o.nom) + '"></div>' : "") +
       '<div class="body"' + (o.photo ? "" : ' style="padding-top:52px"') + "><h3>" + o.nom + "</h3>" +
       "<div>" + o.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
-      "<p>" + o.texte + "</p>" +
+      "<p>" + o.texte + "</p>" + (o.groupes ? grp(o.groupes) : "") +
       (o.alerte ? '<p class="flag">⚠️ ' + o.alerte + "</p>" : "") +
       '<p class="price">' + o.prixTexte + "</p>" +
       '<a class="btn outline" href="' + esc(o.lien) + '" target="_blank" rel="noopener">' + o.bouton + "</a></div></div>";
@@ -66,8 +67,8 @@
   html("villaSavoir", "<b>À savoir avant de choisir :</b> " + V.villas.aSavoir);
   html("villaNote", V.villas.note);
   html("villaListe", V.villas.liste.map(function (v) {
-    return fiche({ nom: v.nom, badge: v.badge, photo: v.photo, tags: v.tags, texte: v.texte, alerte: v.alerte, lien: v.lien, bouton: "Voir l'annonce",
-      prixTexte: eur(v.prix) + ' au total <span style="font-size:.8rem;font-weight:400">· ≈ ' + eur(v.prix / nbPers) + " / pers. à " + nbPers + "</span>" });
+    return fiche({ nom: v.nom, badge: v.badge, photo: v.photo, tags: v.tags, texte: v.texte, alerte: v.alerte, groupes: v.groupes, lien: v.lien, bouton: "Voir l'annonce",
+      prixTexte: eur(v.prix) + ' au total <span style="font-size:.8rem;font-weight:400">· ≈ ' + eur(v.prix / (v.pers || nbPers)) + " / pers. à " + (v.pers || nbPers) + "</span>" });
   }).join(""));
 
   /* ---- Programme ---- */
