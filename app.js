@@ -57,7 +57,7 @@ function fiche(o) {
       '<div class="body"' + (o.photo ? "" : ' style="padding-top:52px"') + "><h3>" + o.nom + "</h3>" +
       "<div>" + o.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
       "<p>" + o.texte + "</p>" + (o.groupes ? grp(o.groupes) : "") +
-    (o.vote ? '<p style="margin:12px 0 0"><a class="btn-vote" style="display:inline-block;padding:9px 16px;border-radius:999px;background:#c2410c;color:#fff;text-decoration:none;font-weight:600" target="_blank" rel="noopener" href="' + o.vote + '">🗳️ Voter pour cette villa</a></p>' : "") +
+    (o.vote ? '<div class="vote" data-n="' + esc(o.vote) + '" style="margin:12px 0 0"></div>' : "") +
       (o.alerte ? '<p class="flag">⚠️ ' + o.alerte + "</p>" : "") +
       '<p class="price">' + o.prixTexte + "</p>" +
       '<a class="btn outline" href="' + esc(o.lien) + '" target="_blank" rel="noopener">' + o.bouton + "</a></div></div>";
@@ -68,7 +68,7 @@ function fiche(o) {
   html("villaSavoir", "<b>À savoir avant de choisir :</b> " + V.villas.aSavoir);
   html("villaNote", V.villas.note);
   html("villaListe", V.villas.liste.map(function (v) {
-    return fiche({ nom: v.nom, badge: v.badge, photo: v.photo, tags: v.tags, texte: v.texte, alerte: v.alerte, groupes: v.groupes, vote: "https://tally.so/r/NqA1WG" + String.fromCharCode(63) + "villa=" + encodeURIComponent(v.nom), lien: v.lien, bouton: "Voir l'annonce",
+    return fiche({ nom: v.nom, badge: v.badge, photo: v.photo, tags: v.tags, texte: v.texte, alerte: v.alerte, groupes: v.groupes, vote: v.nom, lien: v.lien, bouton: "Voir l'annonce",
       prixTexte: eur(v.prix) + ' au total <span style="font-size:.8rem;font-weight:400">· ≈ ' + eur(v.prix / (v.pers || nbPers)) + " / pers. à " + (v.pers || nbPers) + "</span>" });
   }).join(""));
 
@@ -159,4 +159,67 @@ function fiche(o) {
     function f() { i.classList.add("broken"); }
     if (i.complete && !i.naturalWidth && i.src) f(); else i.addEventListener("error", f);
   });
+})();
+
+
+/* ---- Votes oui / non (compteurs partagés) ---- */
+(function () {
+  var NS = "marrakech2027", API = "https://abacus.jasoncameron.dev/";
+  function h(s) { var x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; return "v" + x; }
+  function get(k) { return fetch(API + "get/" + NS + "/" + k).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (j) { return j.value || 0; }).catch(function () { return 0; }); }
+  function hit(k) { return fetch(API + "hit/" + NS + "/" + k).then(function (r) { return r.json(); }); }
+  function mine(k) { try { return localStorage.getItem("mk27:" + k); } catch (e) { return null; } }
+  function save(k, val) { try { localStorage.setItem("mk27:" + k, val); } catch (e) {} }
+  function esc2(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function btn(label, on, off) {
+    return 'border:2px solid ' + on + ';border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;cursor:pointer;background:' + (off ? on : "#fff") + ';color:' + (off ? "#fff" : on) + ';';
+  }
+  function draw(d) {
+    var m = mine(d.k);
+    d.el.innerHTML = '<span style="font-weight:600;margin-right:8px">On la garde ?</span>' +
+      '<button type="button" data-v="oui" style="' + btn("", "#15803d", m === "oui") + 'margin-right:8px">👍 Oui · ' + d.oui + '</button>' +
+      '<button type="button" data-v="non" style="' + btn("", "#b91c1c", m === "non") + '">👎 Non · ' + d.non + '</button>' +
+      (m ? '<div style="font-size:12px;opacity:.7;margin-top:4px">Vote enregistré, merci !</div>' : '');
+    [].slice.call(d.el.querySelectorAll("button")).forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (mine(d.k)) return;
+        var c = b.getAttribute("data-v");
+        save(d.k, c);
+        if (c === "oui") d.oui++; else d.non++;
+        draw(d); rank(window.__votes);
+        hit(d.k + (c === "oui" ? "o" : "n"));
+      });
+    });
+  }
+  function rank(data) {
+    if (!data || !data.length) return;
+    var sorted = data.slice().sort(function (a, b) { return (b.oui - b.non) - (a.oui - a.non) || b.oui - a.oui; });
+    var box = document.getElementById("classement-votes");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "classement-votes";
+      box.style.cssText = "margin:16px 0;padding:14px 16px;border:2px solid #c2410c;border-radius:12px;background:rgba(194,65,12,.06)";
+      var sec = data[0].el.closest("section") || data[0].el.parentNode;
+      var h2 = sec.querySelector("h2");
+      if (h2 && h2.parentNode) h2.parentNode.insertBefore(box, h2.nextSibling); else sec.insertBefore(box, sec.firstChild);
+    }
+    var html = '<div style="font-weight:700;margin-bottom:6px">🗳️ Classement des votes (la villa en tête sera gardée)</div><ol style="margin:0;padding-left:20px">';
+    sorted.forEach(function (d, i) {
+      html += '<li style="margin:2px 0">' + (i === 0 && d.oui > d.non ? "🏆 " : "") + esc2(d.nom) + ' — <b>' + (d.oui - d.non) + '</b> (👍 ' + d.oui + ' · 👎 ' + d.non + ')</li>';
+    });
+    box.innerHTML = html + '</ol>';
+  }
+  function init() {
+    var els = [].slice.call(document.querySelectorAll(".vote"));
+    if (!els.length) { return setTimeout(init, 400); }
+    var data = window.__votes = [];
+    els.forEach(function (el) {
+      var nom = el.getAttribute("data-n"), k = h(nom);
+      var d = { el: el, nom: nom, k: k, oui: 0, non: 0 };
+      data.push(d); draw(d);
+      Promise.all([get(k + "o"), get(k + "n")]).then(function (r) { d.oui = r[0]; d.non = r[1]; draw(d); rank(data); });
+    });
+    rank(data);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
