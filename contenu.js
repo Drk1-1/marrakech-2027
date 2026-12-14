@@ -203,13 +203,12 @@ window.VOYAGE = {
   /* ---------- Vols ---------- */
   vols: {
     intro: "Chacun réserve et paie son propre vol, au départ de Paris. Pense à viser une arrivée et un retour proches des horaires du groupe.",
-    note: "Prix indicatifs pour un aller le 7 mai et un retour le 14 mai 2027 : à vérifier et à réserver tôt, les prix montent vite.",
+    note: "Prix aller-retour par personne, relevés sur Skyscanner le 14 décembre 2026 (aller le 7 mai, retour le 14 mai 2027) : ils bougent chaque jour, à vérifier avant de réserver.",
     liste: [
-      { depart: "Paris CDG",  compagnie: "KLM (escale Amsterdam)", prix: 140, lien: "https://www.skyscanner.fr/transport/vols/cdg/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Beauvais",   compagnie: "Ryanair",          prix: 174, lien: "https://www.skyscanner.fr/transport/vols/pari/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Paris Orly", compagnie: "Vueling",          prix: 182, lien: "https://www.skyscanner.fr/transport/vols/ory/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Paris Orly", compagnie: "Transavia",        prix: 185, lien: "https://www.skyscanner.fr/transport/vols/ory/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Paris CDG",  compagnie: "EasyJet",          prix: 195, lien: "https://www.skyscanner.fr/transport/vols/pari/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Beauvais",   compagnie: "Ryanair",          prix: 163, lien: "https://www.skyscanner.fr/transport/vols/pari/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Paris CDG",  compagnie: "EasyJet",          prix: 166, lien: "https://www.skyscanner.fr/transport/vols/pari/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Paris Orly", compagnie: "Vueling (escale)",          prix: 179, lien: "https://www.skyscanner.fr/transport/vols/ory/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Paris Orly", compagnie: "Transavia",        prix: 187, lien: "https://www.skyscanner.fr/transport/vols/ory/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
       { depart: "Paris CDG",  compagnie: "Royal Air Maroc",  prix: 212, lien: "https://www.skyscanner.fr/transport/vols/cdg/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" }
     ]
   },
