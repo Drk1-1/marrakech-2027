@@ -203,13 +203,14 @@ window.VOYAGE = {
   /* ---------- Vols ---------- */
   vols: {
     intro: "Chacun réserve et paie son propre vol, au départ de Paris. Pense à viser une arrivée et un retour proches des horaires du groupe.",
-    note: "Prix aller-retour par personne, relevés sur Skyscanner le 14 décembre 2026 (aller le 7 mai, retour le 14 mai 2027) : ils bougent chaque jour, à vérifier avant de réserver.",
+    note: "Tous les vols sont directs (sans escale), à l'aller comme au retour. Quand l'aller et le retour sont sur deux compagnies différentes, c'est écrit. Prix aller-retour par personne, les plus bas trouvés sur Skyscanner et Booking.com le 14 décembre 2026 (aller le 7 mai, retour le 14 mai 2027) : ils bougent chaque jour, à vérifier avant de réserver.",
     liste: [
-      { depart: "Beauvais",   compagnie: "Ryanair",          prix: 163, lien: "https://www.skyscanner.fr/transport/vols/pari/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Paris CDG",  compagnie: "EasyJet",          prix: 166, lien: "https://www.skyscanner.fr/transport/vols/pari/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Paris Orly", compagnie: "Vueling (escale)",          prix: 179, lien: "https://www.skyscanner.fr/transport/vols/ory/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Paris Orly", compagnie: "Transavia",        prix: 187, lien: "https://www.skyscanner.fr/transport/vols/ory/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
-      { depart: "Paris CDG",  compagnie: "Royal Air Maroc",  prix: 212, lien: "https://www.skyscanner.fr/transport/vols/cdg/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" }
+      { depart: "Aller Beauvais, retour Orly",   compagnie: "Aller Ryanair, retour Transavia",          prix: 154, lien: "https://flights.booking.com/flights/PAR.CITY-RAK.AIRPORT/?type=ROUNDTRIP&adults=1&cabinClass=ECONOMY&from=PAR.CITY&to=RAK.AIRPORT&depart=2027-05-07&return=2027-05-14&sort=PRICE&stops=0&locale=fr" },
+      { depart: "Aller Roissy CDG, retour Orly",   compagnie: "Aller easyJet, retour Transavia",          prix: 166, lien: "https://www.skyscanner.fr/transport/vols/pari/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Roissy CDG",   compagnie: "easyJet (aller-retour)",          prix: 180, lien: "https://www.skyscanner.fr/transport/vols/cdg/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Paris Orly",   compagnie: "Transavia (aller-retour)",          prix: 187, lien: "https://www.skyscanner.fr/transport/vols/ory/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Roissy CDG",   compagnie: "Air France (aller-retour)",          prix: 273, lien: "https://www.skyscanner.fr/transport/vols/cdg/rak/270507/270514/?adultsv2=1&cabinclass=economy&rtn=1" },
+      { depart: "Paris Orly",   compagnie: "Royal Air Maroc (aller-retour)",          prix: 295, lien: "https://flights.booking.com/flights/PAR.CITY-RAK.AIRPORT/?type=ROUNDTRIP&adults=1&cabinClass=ECONOMY&from=PAR.CITY&to=RAK.AIRPORT&depart=2027-05-07&return=2027-05-14&sort=PRICE&stops=0&locale=fr" }
     ]
   },
 
