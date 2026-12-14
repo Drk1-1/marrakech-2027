@@ -236,3 +236,19 @@ function fiche(o) {
     if (e && e.parentNode) e.parentNode.removeChild(e);
   });
 })();
+
+
+/* Activités sans liens TikTok : noms et descriptions seulement */
+(function () {
+  var sec = document.getElementById("activites");
+  if (!sec) return;
+  [].slice.call(sec.querySelectorAll("a")).forEach(function (a) {
+    var span = document.createElement("span");
+    while (a.firstChild) span.appendChild(a.firstChild);
+    a.parentNode.replaceChild(span, a);
+  });
+  ["actIntro", "actNote"].forEach(function (i) {
+    var e = document.getElementById(i);
+    if (e && e.parentNode) e.parentNode.removeChild(e);
+  });
+})();
