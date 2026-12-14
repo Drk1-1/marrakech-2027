@@ -35,9 +35,9 @@ window.VOYAGE = {
   /* ---------- Villas ----------
      prix = prix total du séjour. alerte = point à vérifier (facultatif). */
   villas: {
-    intro: "6 villas de notre liste Airbnb « Marrakech, Maroc 2027 », libres du 7 au 14 mai 2027, avec piscine et pour plus de 12 personnes. De la moins chère à la plus chère.",
-    aSavoir: "4 villas accueillent 16 personnes ou plus. Les 2 autres s'arrêtent à 13 ou 14 personnes : elles ne marchent que si le groupe reste petit. Les points à vérifier sont signalés en orange sur chaque fiche.",
-    note: "Prix « au total » affichés par Airbnb du 7 au 14 mai 2027 (pour 15 voyageurs, ou 13–14 pour les villas plus petites), relevés le 11 décembre 2026 : ils peuvent bouger.",
+    intro: "2 villas de notre liste Airbnb « Marrakech, Maroc 2027 », libres du 7 au 14 mai 2027, avec piscine et pour plus de 12 personnes. La sélection est en cours de mise à jour. De la moins chère à la plus chère.",
+    aSavoir: "La villa Argan Golf accueille 16 personnes. Villa Izia s'arrête à 14 personnes : elle ne marche que si le groupe reste petit. Les points à vérifier sont signalés en orange sur chaque fiche.",
+    note: "Prix « au total » affichés par Airbnb du 7 au 14 mai 2027 (pour 15 voyageurs, ou 14 pour Villa Izia), relevés le 11 décembre 2026 : ils peuvent bouger.",
     liste: [
       { nom: "Villa Izia", badge: "💶 La moins chère", photo: "img/villa-izia.jpg",
         tags: ["6 chambres", "14 voyageurs max", "Piscine chauffée"], prix: 2727,
@@ -47,26 +47,7 @@ window.VOYAGE = {
       { nom: "Villa de luxe privée à Argan Golf", badge: "⛳ Resort de golf", photo: "img/villa-argan-luxe.jpg",
         tags: ["5 chambres", "16 voyageurs", "Piscine", "Salle de sport"], prix: 3444,
         texte: "Dans un complexe de golf sécurisé, à 10 min du centre et près de l'aéroport. 8 grands lits doubles. 5/5.",
-        lien: "https://www.airbnb.fr/rooms/1813919795109458739?adults=15&check_in=2027-05-07&check_out=2027-05-14" },
-      { nom: "Villa luxueuse, 7 chambres, piscine et hammam", badge: "🛁 Hammam privé", photo: "img/villa-7-chambres.jpg",
-        tags: ["7 chambres", "16 voyageurs", "Piscine", "Hammam"], prix: 3703,
-        texte: "Grands espaces de vie ouverts sur l'extérieur, 7 chambres et 6 salles de bain.",
-        lien: "https://www.airbnb.fr/rooms/1048069705465887828?adults=15&check_in=2027-05-07&check_out=2027-05-14" },
-      { nom: "Villa Kasori", badge: "⭐ La mieux notée", photo: "img/villa-kasori.jpg",
-        tags: ["5 suites", "13 voyageurs max", "Piscine chauffée", "Hammam"], prix: 4049,
-        texte: "Villa contemporaine au golf d'Amelkis, à 10 min de la médina. Hammam et salle de sport. 4,98/5.",
-        alerte: "13 personnes maximum.",
-        lien: "https://www.airbnb.fr/rooms/1541347006838398798?adults=13&check_in=2027-05-07&check_out=2027-05-14" },
-      { nom: "Villa piscine chauffée, jacuzzi et personnel", badge: "👥 La plus grande", photo: "img/villa-jacuzzi.jpg",
-        tags: ["7 chambres", "21 voyageurs", "Piscine chauffée", "Jacuzzi"], prix: 5734,
-        texte: "Jardins, jacuzzi et 7,5 salles de bain. La seule qui suffit si on est 18 à 20. 4,77/5.",
-        alerte: "Personnel sur place : vérifier ce qui est compris.",
-        lien: "https://www.airbnb.fr/rooms/1534992846711174984?adults=15&check_in=2027-05-07&check_out=2027-05-14" },
-      { nom: "Oasis Villa", badge: "👨‍🍳 Chef privé", photo: "img/villa-oasis.jpg",
-        tags: ["6 chambres", "16 voyageurs", "Piscine", "Cinéma"], prix: 5936,
-        texte: "À quelques minutes du centre, avec chef privé, femme de chambre et salle de cinéma. 4,88/5.",
-        alerte: "Personnel complet : vérifier ce qui est compris dans le prix.",
-        lien: "https://www.airbnb.fr/rooms/1430463654530236475?adults=15&check_in=2027-05-07&check_out=2027-05-14" }
+        lien: "https://www.airbnb.fr/rooms/1813919795109458739?adults=15&check_in=2027-05-07&check_out=2027-05-14" }
     ]
   },
 
