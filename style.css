@@ -201,3 +201,35 @@ footer{padding:36px 0;text-align:center;color:var(--ink-soft);font-size:.85rem}
 .idee-acts a:hover{background:var(--terracotta);color:var(--white)}
 .idee-acts i{font-weight:400;color:var(--ink-soft)}
 .idee-acts a:hover i{color:inherit}
+
+
+/* Activités en bulles */
+#actListe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+#actListe > span {
+  display: block;
+  background: #fffaf0;
+  border: 2px solid #e8c9a0;
+  border-radius: 28px;
+  padding: 18px 22px;
+  box-shadow: 0 4px 14px rgba(120, 70, 20, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#actListe > span:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(120, 70, 20, 0.18);
+}
+#actListe h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #c2410c;
+}
+#actListe p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #2a2118;
+}
