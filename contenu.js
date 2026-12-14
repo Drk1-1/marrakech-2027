@@ -35,9 +35,9 @@ window.VOYAGE = {
   /* ---------- Villas ----------
      prix = prix total du séjour. alerte = point à vérifier (facultatif). */
   villas: {
-    intro: "3 villas de notre liste Airbnb « Marrakech, Maroc 2027 », libres du 7 au 14 mai 2027, avec piscine et pour plus de 12 personnes. La sélection est en cours de mise à jour. De la moins chère à la plus chère.",
-    aSavoir: "Les villas Argan Golf et Prestige accueillent 16 personnes. Villa Izia s'arrête à 14 personnes : elle ne marche que si le groupe reste petit. Les points à vérifier sont signalés en orange sur chaque fiche.",
-    note: "Prix « au total » affichés par Airbnb du 7 au 14 mai 2027 (pour 15 voyageurs, ou 14 pour Villa Izia), relevés le 11 décembre 2026 : ils peuvent bouger.",
+    intro: "4 villas de notre liste Airbnb « Marrakech, Maroc 2027 », libres du 7 au 14 mai 2027, avec piscine. La sélection est en cours de mise à jour. De la moins chère à la plus chère.",
+    aSavoir: "Les villas Argan Golf et Prestige accueillent 16 personnes. Villa Izia s'arrête à 14 personnes et Villa Fadoua à 12 : elles ne marchent que si le groupe reste petit. Les points à vérifier sont signalés en orange sur chaque fiche.",
+    note: "Prix « au total » affichés par Airbnb du 7 au 14 mai 2027 (pour 15 voyageurs, ou 14 pour Villa Izia, 12 pour Villa Fadoua), relevés le 11 décembre 2026 : ils peuvent bouger.",
     liste: [
       { nom: "Villa Izia", badge: "💶 La moins chère", photo: "img/villa-izia.jpg",
         tags: ["6 chambres", "14 voyageurs max", "Piscine chauffée"], prix: 2727,
@@ -48,6 +48,11 @@ window.VOYAGE = {
         tags: ["5 chambres", "16 voyageurs", "Piscine", "Salle de sport"], prix: 3444,
         texte: "Dans un complexe de golf sécurisé, à 10 min du centre et près de l'aéroport. 8 grands lits doubles. 5/5.",
         lien: "https://www.airbnb.fr/rooms/1813919795109458739?adults=15&check_in=2027-05-07&check_out=2027-05-14" },
+      { nom: "Villa Fadoua", badge: "🎬 Cinéma privé", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1670252444721789062/original/36d5fe13-d1d3-41d4-a586-57b491194c43.jpeg",
+        tags: ["6 chambres", "12 voyageurs max", "Piscine chauffée", "Jacuzzi"], prix: 6983,
+        texte: "Villa de luxe toute neuve, proche du centre-ville, avec piscine et jacuzzi chauffés et cinéma privé. Ménage quotidien. 5,0/5.",
+        alerte: "12 personnes maximum : trop petite pour un groupe de 13 à 16. Prix pour 12 voyageurs.",
+        lien: "https://www.airbnb.fr/rooms/1670252444721789062?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Prestige, 9 suites", badge: "🛏️ 9 suites", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1608277397284180770/original/578d0cf6-ff65-49a5-9799-126079d0ea9a.png",
         tags: ["9 chambres", "16 voyageurs max", "Piscine", "Hammam"], prix: 7020,
         texte: "Villa moderne de 9 suites avec salle de bain privée, dans le quartier résidentiel de Targa, à 15 min de Guéliz. Grand jardin avec barbecue et piscine. 4,9/5.",
