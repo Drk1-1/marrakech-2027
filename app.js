@@ -242,6 +242,10 @@ function fiche(o) {
 (function () {
   var sec = document.getElementById("activites");
   if (!sec) return;
+  /* TikTok-retrait */
+  [].slice.call(sec.querySelectorAll("*")).forEach(function (n) {
+    if (n.children.length === 0 && /vid[ée]os TikTok/i.test(n.textContent) && n.parentNode) n.parentNode.removeChild(n);
+  });
   [].slice.call(sec.querySelectorAll("a")).forEach(function (a) {
     var span = document.createElement("span");
     while (a.firstChild) span.appendChild(a.firstChild);
