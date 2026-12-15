@@ -206,3 +206,82 @@ function fiche(o) {
     box.parentNode.insertBefore(a, box);
   } catch (e) {}
 })();
+
+/* VOTE-villas */
+(function () {
+  try {
+    var NS = "marrakech2027v2", API = "https://abacus.jasoncameron.dev";
+    var cards = document.querySelectorAll("#villaListe > .villa-card");
+    if (!cards.length) return;
+    var mem = {};
+    function sget(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+    function sset(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} if (v) mem[k] = v; else delete mem[k]; }
+    function slug(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return "v" + (h >>> 0).toString(36); }
+    function hit(key) { return fetch(API + "/hit/" + NS + "/" + key).catch(function () {}); }
+    function get(key) { return fetch(API + "/get/" + NS + "/" + key).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (j) { return +j.value || 0; }).catch(function () { return 0; }); }
+    var items = [];
+    var rank = document.createElement("div");
+    rank.id = "villaRank";
+    rank.style.cssText = "margin:0 0 22px;padding:16px 20px;border-radius:24px;background:#fffaf0;border:2px solid #e8c9a0";
+    var liste = document.getElementById("villaListe");
+    liste.parentNode.insertBefore(rank, liste);
+    function drawRank() {
+      var s = items.slice().sort(function (a, b) { return b.o - a.o || a.n - b.n; });
+      rank.innerHTML = "";
+      var t = document.createElement("strong");
+      t.textContent = "Classement des votes (👍 le plus de oui)";
+      rank.appendChild(t);
+      if (!s.some(function (x) { return x.o || x.n; })) {
+        var p = document.createElement("p"); p.style.margin = "8px 0 0"; p.textContent = "Aucun vote pour l'instant."; rank.appendChild(p); return;
+      }
+      var ol = document.createElement("ol"); ol.style.cssText = "margin:8px 0 0;padding-left:22px";
+      s.slice(0, 5).forEach(function (x) {
+        var li = document.createElement("li");
+        li.textContent = x.nom + " : 👍 " + x.o + " · 👎 " + x.n;
+        ol.appendChild(li);
+      });
+      rank.appendChild(ol);
+    }
+    function paint(it) {
+      var mine = sget("vote2:" + it.id);
+      [["o", "👍 Oui", "#16a34a"], ["n", "👎 Non", "#dc2626"]].forEach(function (d) {
+        var b = it.box.querySelector("[data-v=" + d[0] + "]");
+        var on = mine === d[0];
+        b.textContent = d[1] + " · " + it[d[0]];
+        b.style.cssText = "flex:1;min-width:120px;padding:12px 16px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;border:2px solid " + d[2] + ";background:" + (on ? d[2] : "#fff") + ";color:" + (on ? "#fff" : d[2]);
+      });
+    }
+    cards.forEach(function (c) {
+      var h = c.querySelector("h3"); if (!h) return;
+      var nom = h.textContent.trim();
+      var it = { id: slug(nom), nom: nom, o: 0, n: 0 };
+      var box = document.createElement("div");
+      box.className = "vote2";
+      box.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin:12px 0";
+      box.innerHTML = "<button type=\"button\" data-v=\"o\"></button><button type=\"button\" data-v=\"n\"></button>";
+      it.box = box;
+      var body = c.querySelector(".body");
+      var btn = body.querySelector("a.btn");
+      body.insertBefore(box, btn);
+      box.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-v]"); if (!b) return;
+        var v = b.getAttribute("data-v"), k = "vote2:" + it.id, cur = sget(k);
+        if (cur === v) { hit(it.id + "u" + v); it[v] = Math.max(0, it[v] - 1); sset(k, null); }
+        else {
+          if (cur) { hit(it.id + "u" + cur); it[cur] = Math.max(0, it[cur] - 1); }
+          hit(it.id + v); it[v] += 1; sset(k, v);
+        }
+        paint(it); drawRank();
+      });
+      items.push(it);
+      paint(it);
+    });
+    drawRank();
+    items.forEach(function (it) {
+      Promise.all([get(it.id + "o"), get(it.id + "uo"), get(it.id + "n"), get(it.id + "un")]).then(function (r) {
+        it.o = Math.max(0, r[0] - r[1]); it.n = Math.max(0, r[2] - r[3]);
+        paint(it); drawRank();
+      });
+    });
+  } catch (e) {}
+})();
