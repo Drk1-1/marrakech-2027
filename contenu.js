@@ -23,7 +23,7 @@ window.VOYAGE = {
 
   /* ---------- L'idée ---------- */
   idee: {
-    intro: "Une semaine tranquille entre amis : une grande villa avec piscine comme camp de base, et quatre ambiances à portée de main.",
+    intro: "Une semaine tranquille : une grande villa avec piscine comme camp de base, et quatre ambiances à portée de main.",
     cartes: [
       { titre: "La villa",  texte: "Piscine, terrasse, de la place pour tout le monde. On rentre toujours au même endroit.", photo: "img/idee-villa.jpg" },
       { titre: "La médina", texte: "Les souks, les rooftops, la place Jemaa el-Fna le soir. Le vrai Marrakech.", photo: "img/idee-medina.jpg" },
