@@ -22,7 +22,6 @@
   });
   V.vols.liste.forEach(function (v) { if (v.id in P.vols) v.prix = P.vols[v.id]; });
   V.vols.liste = V.vols.liste.filter(function (v) { return v.prix; }).sort(function (a, b) { return a.prix - b.prix; });
-  var MAJ = P.maj ? new Date(P.maj + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er ") : "";
 
   /* ---- En-tête ---- */
   document.title = V.titre;
@@ -122,7 +121,7 @@
       if (tri === "2") return (votes[b].o - votes[b].n) - (votes[a].o - votes[a].n) || votes[b].o - votes[a].o || a - b;
       return a - b;
     }).forEach(function (i) { $("villaListe").appendChild(cartes[i]); });
-    $("villaCompte").textContent = vus + " villa" + (vus > 1 ? "s" : "") + " disponible" + (vus > 1 ? "s" : "") + (taille ? " pour " + taille + " personnes" : "") + (MAJ ? " · prix vérifiés sur Airbnb le " + MAJ : "");
+    $("villaCompte").textContent = vus + " villa" + (vus > 1 ? "s" : "") + " disponible" + (vus > 1 ? "s" : "") + (taille ? " pour " + taille + " personnes" : "");
   }
   $("villaOutils").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -234,7 +233,7 @@
 
   /* ---- Vols ---- */
   html("volsIntro", V.vols.intro);
-  html("volsNote", (MAJ ? "<b>Prix relevés le " + MAJ + ".</b> " : "") + V.vols.note);
+  html("volsNote", V.vols.note);
   html("volsListe", V.vols.liste.map(function (v) {
     return '<tr><td data-t="Départ">' + v.depart + '</td><td data-t="Compagnie">' + v.compagnie + '</td><td data-t="Prix A/R"><b>' + eur(v.prix) + '</b></td><td><a class="btn outline petit" href="' + esc(v.lien) + '" target="_blank" rel="noopener">Voir le vol</a></td></tr>';
   }).join(""));
