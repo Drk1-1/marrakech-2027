@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://drk1-1.github.io/marrakech-2027/img/hero.jpg">
 <meta name="theme-color" content="#0f2f49">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <!-- Ce fichier ne contient que la structure. Tout le contenu est dans contenu.js -->
@@ -75,23 +75,14 @@
   <p class="note" style="margin-top:14px" id="volsNote"></p>
 </div></section>
 
-<section id="voitures" style="background:var(--white)"><div class="wrap">
-  <h2>Voitures</h2><p class="lead" id="carIntro"></p>
-  <div class="villa-note" id="carSavoir"></div>
-  <div class="villa-grid" id="carListe"></div>
-  <p class="note" style="margin-top:18px" id="carNote"></p>
-</div></section>
-
 <section id="budget"><div class="wrap">
   <h2>Budget</h2>
-  <p class="lead">Choisis ta villa, ton vol, la voiture et tes activités : le total par personne se calcule tout seul.</p>
+  <p class="lead">Choisis ta villa, ton vol et tes activités : le total par personne se calcule tout seul.</p>
   <div class="budget-grid">
     <div class="budget-card">
       <label for="bVilla">Villa</label><select id="bVilla"></select>
-      <label for="bPers">Nombre de personnes qui partagent la villa et les voitures</label><input id="bPers" type="number" min="1" inputmode="numeric"><p id="bAlerte" role="status"></p>
+      <label for="bPers">Nombre de personnes qui partagent la villa</label><input id="bPers" type="number" min="1" inputmode="numeric"><p id="bAlerte" role="status"></p>
       <label for="bVol">Vol aller-retour</label><select id="bVol"></select>
-      <label for="bCar">Voiture de location</label><select id="bCar"></select>
-      <label for="bNbCar">Nombre de voitures pour le groupe</label><input id="bNbCar" type="number" min="0">
       <fieldset class="b-acts"><legend>Activités</legend><div id="bActs"></div></fieldset>
       <p class="note" style="margin-top:14px" id="budgetNote"></p>
     </div>
@@ -101,7 +92,6 @@
       <div style="width:100%;max-width:300px">
         <div class="row"><span id="l1">Villa</span><b id="b1"></b></div>
         <div class="row"><span>Vol</span><b id="b2"></b></div>
-        <div class="row"><span id="l4">Voiture</span><b id="b4"></b></div>
         <div class="row"><span>Activités</span><b id="b3"></b></div>
       </div>
     </div>
@@ -120,7 +110,7 @@
 </div></section>
 
 <script src="prix.js"></script>
-<script src="contenu.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="contenu.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
