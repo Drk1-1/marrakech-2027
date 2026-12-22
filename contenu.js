@@ -212,34 +212,10 @@ window.VOYAGE = {
     ]
   },
 
-  /* ---------- Voitures ----------
-     prix = prix de location pour la semaine. essence = estimation par voiture. */
-  voitures: {
-    intro: "3 à 5 voitures de 5 places, récupérées à l'aéroport de Marrakech le 7 mai et rendues le 14. Voici les catégories à comparer, avec les prix les plus bas trouvés pour ces dates.",
-    aSavoir: "Conducteurs de 21 ans et plus, avec le permis depuis au moins 2 ans. Les voitures servent pour l'aéroport, la ville et les courses : on ne les prend pas pour l'Ourika ni pour Agafay, où le transport est organisé. Les prix affichés n'incluent ni l'essence (compter environ 30 € par voiture pour la semaine) ni l'assurance tous risques, et une caution est bloquée sur la carte du conducteur.",
-    note: "Prix « dès » relevés sur Kayak le 10 décembre 2026, pour une prise à l'aéroport le 7 mai à 10 h et un retour le 14 mai à 10 h. Ils peuvent bouger : à réserver avec annulation gratuite.",
-    essence: 30,
-    nombreParDefaut: 4,
-    liste: [
-      { nom: "Citadine", modele: "Hyundai i10, Fiat Panda ou similaire", places: "5 places · 1 grande valise", prix: 70, badge: "💶 La moins chère",
-        texte: "Parfaite pour la ville et les petits trajets. Juste pour les bagages de 5.",
-        lien: "https://www.kayak.fr/cars/RAK/2027-05-07-10h/2027-05-14-10h?sort=price_a&fs=carclass=SMALL" },
-      { nom: "Compacte", modele: "Dacia Sandero ou similaire", places: "5 places · 2 grandes valises", prix: 77, badge: "👍 Bon compromis",
-        texte: "Le bon compromis : un peu plus de coffre pour le même prix ou presque.",
-        lien: "https://www.kayak.fr/cars/RAK/2027-05-07-10h/2027-05-14-10h?sort=price_a" },
-      { nom: "SUV compact", modele: "Dacia Sandero Stepway ou similaire", places: "5 places · 3 grandes valises", prix: 130, badge: "🧳 Plus de coffre",
-        texte: "Plus haute, plus de coffre : pratique pour les grosses courses et les valises.",
-        lien: "https://www.kayak.fr/cars/RAK/2027-05-07-10h/2027-05-14-10h?sort=price_a&fs=carclass=SUV" },
-      { nom: "SUV intermédiaire", modele: "Renault Arkana ou similaire", places: "5 places · 3 grandes valises", prix: 200, badge: "✨ Le plus confortable",
-        texte: "Le plus confortable pour les longs trajets, avec la clim qui suit.",
-        lien: "https://www.kayak.fr/cars/RAK/2027-05-07-10h/2027-05-14-10h?sort=price_a&fs=carclass=SUV" }
-    ]
-  },
-
   /* ---------- Budget ---------- */
   budget: {
     personnesParDefaut: 15,
-    note: "Prix des villas et vols : relevés sur Airbnb et Booking.com, ils peuvent bouger. Voitures : prix Kayak + essence estimée, sans assurance. Activités : estimations à confirmer. Repas et assurance non comptés."
+    note: "Prix des villas et vols : relevés sur Airbnb et Booking.com, ils peuvent bouger. Activités : estimations à confirmer. Repas et assurance non comptés."
   },
 
   /* ---------- Infos pratiques ---------- */
@@ -247,15 +223,14 @@ window.VOYAGE = {
     { titre: "Réponse & acompte", texte: "Réponse ferme attendue début janvier 2027. Un acompte sera demandé pour réserver la villa en février." },
     { titre: "Désistement", texte: "<b>Aucun remboursement</b> en cas de désistement. Si tu ne peux plus venir, ta part reste due, sauf si tu trouves quelqu'un pour te remplacer." },
     { titre: "Passeport", texte: "<b>Passeport obligatoire</b>, valide pendant tout le séjour (idéalement encore 6 mois après le retour). Vérifie-le dès maintenant pour avoir le temps de le refaire si besoin.<br>Sites officiels : <a href='https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-entree-sejour' target='_blank' rel='noopener'>France Diplomatie (Maroc)</a> · <a href='https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc' target='_blank' rel='noopener'>Maroc (Affaires étrangères)</a>" },
-    { titre: "Venir accompagné", texte: "Tu peux venir avec <b>une personne de plus</b>, à condition qu'elle soit sérieuse et motivée par le voyage, tant qu'on ne dépasse pas <b>18 à 20 personnes</b> au total. Préviens-nous avant de répondre au formulaire, pour qu'on puisse caler la villa et les voitures." },
-    { titre: "Voitures", texte: "3 à 5 voitures de 5 places, pas de minibus. Conducteurs de 21 ans et plus, permis depuis au moins 2 ans." },
+    { titre: "Venir accompagné", texte: "Tu peux venir avec <b>une personne de plus</b>, à condition qu'elle soit sérieuse et motivée par le voyage, tant qu'on ne dépasse pas <b>18 à 20 personnes</b> au total. Préviens-nous avant de répondre au formulaire, pour qu'on puisse caler la villa." },
     { titre: "Vols", texte: "Réservation en mars 2027, chacun de son côté. Vise des horaires proches de ceux du groupe." },
     
   ],
 
   /* ---------- Qui vient ? ---------- */
   reponse: {
-    texte: "Réponds en 30 secondes : oui, peut-être, ou non. Ça nous permet de caler la taille de la villa et des voitures.",
+    texte: "Réponds en 30 secondes : oui, peut-être, ou non. Ça nous permet de caler la taille de la villa.",
     formulaire: "https://tally.so/r/layRPp",
     integre: "https://tally.so/embed/layRPp?alignLeft=1&hideTitle=1&transparentBackground=1"   // formulaire affiché dans la page (laisser "" pour juste un bouton)
   }
