@@ -43,7 +43,7 @@
   tick(); setInterval(tick, 30000);
 
   /* ---- Menu ---- */
-  var ONGLETS = [["idee", "L'idée"], ["villa", "La villa"], ["programme", "Programme"], ["activites", "Activités"], ["vols", "Vols"], ["voitures", "Voitures"], ["budget", "Budget"], ["pratique", "Pratique"], ["rsvp", "Qui vient ?"]];
+  var ONGLETS = [["idee", "L'idée"], ["villa", "La villa"], ["programme", "Programme"], ["activites", "Activités"], ["vols", "Vols"], ["budget", "Budget"], ["pratique", "Pratique"], ["rsvp", "Qui vient ?"]];
   html("tabsNav", ONGLETS.map(function (o, i) { return '<button data-target="' + o[0] + '"' + (i ? "" : ' class="active"') + ">" + o[1] + "</button>"; }).join(""));
   var boutons = [].slice.call(document.querySelectorAll("nav.tabs button"));
   boutons.forEach(function (b) {
@@ -70,7 +70,7 @@
     return '<a href="#activites">' + a.nom + (a.coche ? "" : " <i>(en option)</i>") + "</a>";
   }).join(""));
 
-  /* ---- Fiches (villas et voitures) ---- */
+  /* ---- Fiches des villas ---- */
   function grp(g) { return '<ul class="grp">' + g.map(function (r) { return "<li><span>" + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("") + "</ul>"; }
   /* Photos Airbnb : version allégée */
   function mini(u) { return /muscache/.test(u) ? u + "?im_w=720" : u; }
@@ -85,7 +85,7 @@
       '<p class="price">' + o.prixTexte + "</p>" + (o.plus || "") +
       '<a class="btn outline" href="' + esc(o.lien) + '" target="_blank" rel="noopener">' + o.bouton + "</a></div></div>";
   }
-  var nbPers = V.budget.personnesParDefaut, VILLAS = V.villas.liste;
+  var VILLAS = V.villas.liste;
 
   /* Prix relevé pour n personnes : le palier juste au-dessus, sinon le plus grand connu */
   function tarif(v, n) {
@@ -239,51 +239,36 @@
     return '<tr><td data-t="Départ">' + v.depart + '</td><td data-t="Compagnie">' + v.compagnie + '</td><td data-t="Prix A/R"><b>' + eur(v.prix) + '</b></td><td><a class="btn outline petit" href="' + esc(v.lien) + '" target="_blank" rel="noopener">Voir le vol</a></td></tr>';
   }).join(""));
 
-  /* ---- Voitures ---- */
-  var C = V.voitures;
-  html("carIntro", C.intro);
-  html("carSavoir", "<b>À savoir :</b> " + C.aSavoir);
-  html("carNote", C.note);
-  html("carListe", C.liste.map(function (c) {
-    return fiche({ nom: c.nom, badge: c.badge, tags: [c.modele, c.places], texte: c.texte, lien: c.lien, bouton: "Voir les offres",
-      prixTexte: "dès " + eur(c.prix) + ' la semaine <span style="font-size:.8rem;font-weight:400">· ≈ ' + eur(c.prix * C.nombreParDefaut / nbPers) + " / pers. (" + C.nombreParDefaut + " voitures à " + nbPers + ")</span>" });
-  }).join(""));
-
   /* ---- Budget ---- */
   var VOLS = V.vols.liste.map(function (v) { return [v.compagnie + " · " + v.depart + " — " + eur(v.prix), v.prix]; }).concat([["Je ne prends pas l'avion avec le groupe", 0]]);
-  var CARS = C.liste.map(function (c) { return [c.nom + " — " + eur(c.prix) + " + ~" + eur(C.essence) + " d'essence", c.prix + C.essence]; }).concat([["Pas de voiture (taxis à part)", 0]]);
   function options(id, list) { html(id, list.map(function (x, i) { return '<option value="' + i + '">' + esc(x[0]) + "</option>"; }).join("")); }
   html("bVilla", VILLAS.map(function (v, i) { return v.dispo ? '<option value="' + i + '">' + esc(v.nom) + " (" + v.max + " max)</option>" : ""; }).join("") || '<option value="0">Aucune villa disponible</option>');
   options("bVol", VOLS);
-  options("bCar", CARS);
   html("budgetNote", V.budget.note);
   html("bActs", V.activites.liste.map(function (a, i) {
     return '<label><span><input type="checkbox" data-i="' + i + '"' + (a.coche ? " checked" : "") + ">" + a.nom + "</span><b>" + (a.prix ? "≈ " + eur(a.prix) : "gratuit") + "</b></label>";
   }).join(""));
   function recalc() {
-    var n = Math.max(1, Math.floor(+$("bPers").value) || 1), nb = Math.max(0, Math.floor(+$("bNbCar").value) || 0);
-    var v = VILLAS[$("bVilla").value], t = tarif(v, n), trop = n > v.max, f = VOLS[$("bVol").value], c = CARS[$("bCar").value];
-    var villa = t.prix / n, vol = f[1], car = c[1] * nb / n, act = 0;
+    var n = Math.max(1, Math.floor(+$("bPers").value) || 1);
+    var v = VILLAS[$("bVilla").value], t = tarif(v, n), trop = n > v.max, f = VOLS[$("bVol").value];
+    var villa = t.prix / n, vol = f[1], act = 0;
     document.querySelectorAll("#bActs input:checked").forEach(function (x) { act += V.activites.liste[x.dataset.i].prix; });
     $("l1").textContent = "Villa · " + v.nom; $("b1").textContent = trop ? "—" : eur(villa);
     $("b2").textContent = eur(vol);
-    $("l4").textContent = "Voiture · " + (c[1] && nb ? nb + " voiture" + (nb > 1 ? "s" : "") + " partagée" + (nb > 1 ? "s" : "") : "aucune"); $("b4").textContent = eur(car);
     $("b3").textContent = eur(act);
-    $("total").textContent = trop ? "—" : eur(villa + vol + car + act);
+    $("total").textContent = trop ? "—" : eur(villa + vol + act);
     $("bAlerte").textContent = trop ? "⚠️ Cette villa accueille " + v.max + " personnes maximum. Baisse le nombre ou choisis une villa plus grande." :
       t.palier === n ? "" : "Prix relevé pour " + t.palier + " voyageurs : à vérifier sur l'annonce pour " + n + ".";
   }
-  function voituresAuto() { $("bNbCar").value = Math.max(3, Math.ceil((+$("bPers").value || 1) / 5)); }
-  function choisirVilla() { $("bPers").value = VILLAS[$("bVilla").value].pers; voituresAuto(); recalc(); }
+  function choisirVilla() { $("bPers").value = VILLAS[$("bVilla").value].pers; recalc(); }
   $("bVilla").addEventListener("change", choisirVilla);
-  $("bPers").addEventListener("input", voituresAuto);
   document.querySelector(".budget-card").addEventListener("input", recalc);
   document.querySelector(".budget-card").addEventListener("change", recalc);
   choisirVilla();
   $("villaListe").addEventListener("click", function (e) {
     if (!e.target.closest(".lien-budget")) return;
     $("bVilla").value = cartes.indexOf(e.target.closest(".villa-card")); choisirVilla();
-    if (taille) { $("bPers").value = taille; voituresAuto(); recalc(); }
+    if (taille) { $("bPers").value = taille; recalc(); }
     $("budget").scrollIntoView({ behavior: "smooth" });
   });
 
