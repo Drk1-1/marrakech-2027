@@ -42,7 +42,7 @@
   tick(); setInterval(tick, 30000);
 
   /* ---- Menu ---- */
-  var ONGLETS = [["idee", "L'idée"], ["villa", "La villa"], ["programme", "Programme"], ["activites", "Activités"], ["vols", "Vols"], ["budget", "Budget"], ["pratique", "Pratique"], ["rsvp", "Qui vient ?"]];
+  var ONGLETS = [["idee", "Le voyage"], ["villa", "Villas"], ["programme", "Programme"], ["vols", "Vols"], ["budget", "Budget"], ["pratique", "Infos"], ["rsvp", "Je viens ?"]];
   html("tabsNav", ONGLETS.map(function (o, i) { return '<button data-target="' + o[0] + '"' + (i ? "" : ' class="active"') + ">" + o[1] + "</button>"; }).join(""));
   var boutons = [].slice.call(document.querySelectorAll("nav.tabs button"));
   boutons.forEach(function (b) {
@@ -59,31 +59,21 @@
     });
   }, { passive: true });
 
+  /* ---- Les 3 choses à faire ---- */
+  html("etapes", V.etapes.map(function (e, i) {
+    return '<li><span class="num">' + (i + 1) + "</span><div><h3>" + e.titre + "</h3><p>" + e.texte + '</p></div><a class="btn petit" href="' + esc(e.lien) + '">' + e.bouton + "</a></li>";
+  }).join(""));
+
   /* ---- L'idée ---- */
   html("ideeIntro", V.idee.intro);
   html("ideeCartes", V.idee.cartes.map(function (c) {
     return '<div class="card"><div class="img"><img src="' + esc(c.photo) + '" loading="lazy" alt="' + esc(c.titre) + '"></div><div class="body"><h3>' + c.titre + "</h3><p>" + c.texte + "</p></div></div>";
   }).join(""));
 
-  html("ideeActs", V.activites.liste.map(function (a) {
-    return '<a href="#activites">' + a.nom + (a.coche ? "" : " <i>(en option)</i>") + "</a>";
-  }).join(""));
-
   /* ---- Fiches des villas ---- */
   function grp(g) { return '<ul class="grp">' + g.map(function (r) { return "<li><span>" + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("") + "</ul>"; }
   /* Photos Airbnb : version allégée */
   function mini(u) { return /muscache/.test(u) ? u + "?im_w=720" : u; }
-  function fiche(o) {
-    return '<div class="villa-card' + (o.indispo ? " indispo" : "") + '">' +
-      (o.badge ? '<span class="badge">' + o.badge + "</span>" : "") +
-      (o.photo ? '<div class="img"><img src="' + esc(mini(o.photo)) + '" loading="lazy" alt="' + esc(o.nom) + '"></div>' : "") +
-      '<div class="body"' + (o.photo ? "" : ' style="padding-top:52px"') + "><h3>" + o.nom + "</h3>" +
-      "<div>" + o.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
-      "<p>" + o.texte + "</p>" + (o.groupes ? grp(o.groupes) : "") +
-      (o.alerte ? '<p class="flag">⚠️ ' + o.alerte + "</p>" : "") +
-      '<p class="price">' + o.prixTexte + "</p>" + (o.plus || "") +
-      '<a class="btn outline" href="' + esc(o.lien) + '" target="_blank" rel="noopener">' + o.bouton + "</a></div></div>";
-  }
   var VILLAS = V.villas.liste;
 
   /* Prix relevé pour n personnes : le palier juste au-dessus, sinon le plus grand connu */
@@ -94,21 +84,26 @@
   }
   function prixVilla(v, n) {
     var t = tarif(v, n);
-    return eur(t.prix) + " au total <small>· ≈ " + eur(t.prix / n) + " / pers. à " + n + (t.palier === n ? "" : " (prix relevé pour " + t.palier + ")") + "</small>";
+    return "<b>≈ " + eur(t.prix / n) + "</b> par personne<small>" + eur(t.prix) + " au total, à " + n + (t.palier === n ? "" : " (prix pour " + t.palier + ")") + "</small>";
   }
   html("villaListe", VILLAS.map(function (v) {
-    return fiche({ nom: v.nom, indispo: !v.dispo, badge: v.dispo ? v.badge : "Plus disponible du 7 au 14 mai", photo: v.photo, tags: v.tags, texte: v.texte, alerte: v.alerte, groupes: v.groupes, lien: v.lien, bouton: "Voir l'annonce",
-      prixTexte: "", plus: '<div class="vote2"></div><button type="button" class="lien-budget">Calculer mon budget avec cette villa</button>' });
+    var plus = v.tags.filter(function (t) { return !/voyageurs/.test(t); }).join(" · ");
+    return '<div class="villa-card' + (v.dispo ? "" : " indispo") + '"><span class="badge">' + (v.dispo ? "Jusqu'à " + v.max + " personnes" : "Plus disponible") + "</span>" +
+      '<div class="img"><img src="' + esc(mini(v.photo)) + '" loading="lazy" alt="' + esc(v.nom) + '"></div>' +
+      '<div class="body"><h3>' + v.nom + '</h3><p class="plus">' + plus + '</p><p class="price"></p>' +
+      '<div class="vote2"></div>' +
+      '<details><summary>Plus de détails</summary><p>' + v.texte + "</p>" + (v.alerte ? '<p class="flag">⚠️ ' + v.alerte + "</p>" : "") + (v.groupes ? grp(v.groupes) : "") + "</details>" +
+      '<div class="actions"><a class="btn outline petit" href="' + esc(v.lien) + '" target="_blank" rel="noopener">Photos et annonce</a><button type="button" class="lien-budget">Mon budget</button></div></div></div>';
   }).join(""));
   var cartes = [].slice.call(document.querySelectorAll("#villaListe > .villa-card"));
 
   /* Filtre par taille de groupe et tri */
   var taille = 0;
-  html("villaOutils", '<div class="puces" role="group" aria-label="Taille du groupe"><span>On est</span>' + [0, 10, 12, 14, 16].map(function (n) {
+  html("villaOutils", '<div class="puces" role="group" aria-label="Taille du groupe"><span>Taille du groupe</span>' + [0, 10, 12, 14, 16].map(function (n) {
     return '<button type="button" data-n="' + n + '" aria-pressed="' + !n + '">' + (n || "Toutes") + "</button>";
-  }).join("") + '</div><label>Trier par <select id="villaTri"><option value="0">ordre de la liste</option><option value="1">prix par personne</option><option value="2">votes</option></select></label><p id="villaCompte" aria-live="polite"></p>');
+  }).join("") + '</div><p id="villaCompte" aria-live="polite"></p>');
   function rangeVillas() {
-    var tri = $("villaTri").value, vus = 0;
+    var vus = 0;
     function parPers(i) { var n = taille || VILLAS[i].pers; return tarif(VILLAS[i], n).prix / n; }
     VILLAS.map(function (v, i) {
       var ok = !taille || (v.dispo && v.max >= taille); if (ok && v.dispo) vus++;
@@ -117,11 +112,9 @@
       return i;
     }).sort(function (a, b) {
       if (VILLAS[a].dispo !== VILLAS[b].dispo) return VILLAS[a].dispo ? -1 : 1;
-      if (tri === "1") return parPers(a) - parPers(b) || a - b;
-      if (tri === "2") return (votes[b].o - votes[b].n) - (votes[a].o - votes[a].n) || votes[b].o - votes[a].o || a - b;
-      return a - b;
+      return parPers(a) - parPers(b) || a - b;
     }).forEach(function (i) { $("villaListe").appendChild(cartes[i]); });
-    $("villaCompte").textContent = vus + " villa" + (vus > 1 ? "s" : "") + " disponible" + (vus > 1 ? "s" : "") + (taille ? " pour " + taille + " personnes" : "");
+    $("villaCompte").textContent = vus + " villa" + (vus > 1 ? "s" : "") + " disponible" + (vus > 1 ? "s" : "") + (taille ? " pour " + taille + " personnes" : "") + ", de la moins chère à la plus chère";
   }
   $("villaOutils").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -129,7 +122,6 @@
     [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); });
     rangeVillas();
   });
-  $("villaTri").addEventListener("change", rangeVillas);
 
   /* ---- Votes ----
      Compteurs partagés (abacus). Le service refuse plus de 30 demandes d'affilée :
@@ -190,9 +182,9 @@
   }
   function classement() {
     var attente = votes.some(function (x) { return !x.pret && !x.rate; }), rate = votes.some(function (x) { return x.rate; });
-    var s = votes.filter(function (x) { return x.dispo && (x.o || x.n); }).sort(function (a, b) { return b.o - a.o || a.n - b.n; }).slice(0, 5);
-    $("villaRank").innerHTML = "<h3>Classement des votes</h3>" + (attente ? "<p>Chargement des votes…</p>" :
-      (s.length ? "<ol>" + s.map(function (x) { return '<li><button type="button" data-i="' + votes.indexOf(x) + '">' + x.nom + "</button><b>👍 " + x.o + " · 👎 " + x.n + "</b></li>"; }).join("") + "</ol>" : "<p>Aucun vote pour l'instant. Vote sur les fiches ci-dessous.</p>") +
+    var s = votes.filter(function (x) { return x.dispo && (x.o || x.n); }).sort(function (a, b) { return b.o - a.o || a.n - b.n; }).slice(0, 3);
+    $("villaRank").innerHTML = "<h3>Les préférées du groupe</h3>" + (attente ? "<p>Chargement des votes…</p>" :
+      (s.length ? "<ol>" + s.map(function (x) { return '<li><button type="button" data-i="' + votes.indexOf(x) + '">' + x.nom + "</button><b>👍 " + x.o + " · 👎 " + x.n + "</b></li>"; }).join("") + "</ol>" : "<p>Aucun vote pour l'instant. Sois le premier : clique sur 👍 ou 👎 sous les villas.</p>") +
       (rate ? "<p>Certains votes n'ont pas pu être chargés. Recharge la page dans un instant.</p>" : ""));
   }
   $("villaRank").addEventListener("click", function (e) {
@@ -207,7 +199,7 @@
         return t ? appel("get", it.id + "u" + x).then(function (u) { it[x] = Math.max(0, t - u); }) : 0;
       });
     })).then(function () { it.pret = true; }, function () { it.rate = true; it.msg = "Votes indisponibles pour le moment."; })
-      .then(function () { peindre(it); classement(); if ($("villaTri").value === "2") rangeVillas(); });
+      .then(function () { peindre(it); classement(); });
   });
   classement(); rangeVillas();
 
@@ -234,8 +226,8 @@
   /* ---- Vols ---- */
   html("volsIntro", V.vols.intro);
   html("volsNote", V.vols.note);
-  html("volsListe", V.vols.liste.map(function (v) {
-    return '<tr><td data-t="Départ">' + v.depart + '</td><td data-t="Compagnie">' + v.compagnie + '</td><td data-t="Prix A/R"><b>' + eur(v.prix) + '</b></td><td><a class="btn outline petit" href="' + esc(v.lien) + '" target="_blank" rel="noopener">Voir le vol</a></td></tr>';
+  html("volsListe", V.vols.liste.map(function (v, i) {
+    return '<tr><td data-t="Aéroport">' + v.depart + '</td><td data-t="Compagnie">' + v.compagnie + '</td><td data-t="Prix A/R"><b>' + eur(v.prix) + '</b>' + (i ? '' : ' <span class="moins">Le moins cher</span>') + '</td><td><a class="btn outline petit" href="' + esc(v.lien) + '" target="_blank" rel="noopener">Voir le vol</a></td></tr>';
   }).join(""));
 
   /* ---- Budget ---- */
@@ -254,7 +246,7 @@
     document.querySelectorAll("#bActs input:checked").forEach(function (x) { act += V.activites.liste[x.dataset.i].prix; });
     $("l1").textContent = "Villa · " + v.nom; $("b1").textContent = trop ? "—" : eur(villa);
     $("b2").textContent = eur(vol);
-    $("b3").textContent = eur(act);
+    $("b3").textContent = $("bActTotal").textContent = eur(act);
     $("total").textContent = trop ? "—" : eur(villa + vol + act);
     $("bAlerte").textContent = trop ? "⚠️ Cette villa accueille " + v.max + " personnes maximum. Baisse le nombre ou choisis une villa plus grande." :
       t.palier === n ? "" : "Prix relevé pour " + t.palier + " voyageurs : à vérifier sur l'annonce pour " + n + ".";
@@ -272,6 +264,7 @@
   });
 
   /* ---- Infos pratiques ---- */
+  html("datesCles", V.datesCles.map(function (d) { return "<li><b>" + d[0] + "</b><span>" + d[1] + "</span></li>"; }).join(""));
   html("pratiqueListe", V.pratique.map(function (p) { return '<div class="card"><h3>' + esc(p.titre) + "</h3><p>" + p.texte + "</p></div>"; }).join(""));
 
   /* ---- Qui vient ? ---- */
