@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Site privé entre amis : on demande aux moteurs de recherche de ne pas l'indexer -->
 <meta name="robots" content="noindex, nofollow">
-<title>Voyage</title>
-<link rel="stylesheet" href="style.css">
+<title>Marrakech 2027</title>
+<!-- Aperçu quand on partage le lien (WhatsApp, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marrakech 2027">
+<meta property="og:description" content="Une semaine à Marrakech, du 7 au 14 mai 2027. Découvre le programme, vote pour la villa et dis-nous si tu viens.">
+<meta property="og:url" content="https://drk1-1.github.io/marrakech-2027/">
+<meta property="og:image" content="https://drk1-1.github.io/marrakech-2027/img/hero.jpg">
+<meta name="theme-color" content="#0f2f49">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <!-- Ce fichier ne contient que la structure. Tout le contenu est dans contenu.js -->
 
 <header class="hero" id="top">
-  <div class="hero-bg"><img id="heroImg" src="" alt=""></div>
+  <div class="hero-bg"><img id="heroImg" src="img/hero.jpg" alt=""></div>
   <div class="hero-content">
     <h1 id="heroTitre"></h1>
     <div class="hero-kicker" id="heroSous" style="font-size:1rem;margin:6px 0 14px"></div>
@@ -24,7 +32,7 @@
     </div>
     <div class="hero-ctas">
       <a href="#idee" class="btn">Découvrir le voyage</a>
-      <a href="#programme" class="btn ghost">Voir le programme</a>
+      <a href="#rsvp" class="btn ghost">Dire si je viens</a>
     </div>
   </div>
   <div class="scroll-cue">↓ fais défiler</div>
@@ -40,10 +48,10 @@
 </div></section>
 
 <section id="villa" style="background:var(--white)"><div class="wrap">
-  <h2>La villa</h2><p class="lead" id="villaIntro"></p>
-  <div class="villa-note" id="villaSavoir"></div>
+  <h2>La villa</h2>
+  <div id="villaRank"></div>
+  <div id="villaOutils"></div>
   <div class="villa-grid" id="villaListe"></div>
-  <p class="note" style="margin-top:18px" id="villaNote"></p>
 </div></section>
 
 <section id="programme"><div class="wrap">
@@ -54,9 +62,8 @@
 </div></section>
 
 <section id="activites" style="background:var(--white)"><div class="wrap">
-  <h2>Activités</h2><p class="lead" id="actIntro"></p>
+  <h2>Activités</h2>
   <div class="act-grid" id="actListe"></div>
-  <p class="note" style="margin-top:18px" id="actNote"></p>
 </div></section>
 
 <section id="vols"><div class="wrap">
@@ -81,7 +88,7 @@
   <div class="budget-grid">
     <div class="budget-card">
       <label for="bVilla">Villa</label><select id="bVilla"></select>
-      <label for="bPers">Nombre de personnes qui partagent la villa et les voitures</label><input id="bPers" type="number" min="1">
+      <label for="bPers">Nombre de personnes qui partagent la villa et les voitures</label><input id="bPers" type="number" min="1" inputmode="numeric"><p id="bAlerte" role="status"></p>
       <label for="bVol">Vol aller-retour</label><select id="bVol"></select>
       <label for="bCar">Voiture de location</label><select id="bCar"></select>
       <label for="bNbCar">Nombre de voitures pour le groupe</label><input id="bNbCar" type="number" min="0">
@@ -112,7 +119,7 @@
   <div id="rsvpForm"></div>
 </div></section>
 
-<script src="contenu.js"></script>
-<script src="app.js"></script>
+<script src="contenu.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
