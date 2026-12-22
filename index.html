@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://drk1-1.github.io/marrakech-2027/img/hero.jpg">
 <meta name="theme-color" content="#0f2f49">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <!-- Ce fichier ne contient que la structure. Tout le contenu est dans contenu.js -->
@@ -31,7 +31,7 @@
       <div><b id="cd-m">—</b><span>min</span></div>
     </div>
     <div class="hero-ctas">
-      <a href="#idee" class="btn">Découvrir le voyage</a>
+      <a href="#etapes" class="btn">Par où commencer ?</a>
       <a href="#rsvp" class="btn ghost">Dire si je viens</a>
     </div>
   </div>
@@ -40,15 +40,18 @@
 
 <nav class="tabs"><div class="wrap" id="tabsNav"></div></nav>
 
+<section class="debut"><div class="wrap">
+  <h2>3 choses à faire</h2>
+  <ol id="etapes"></ol>
+</div></section>
+
 <section id="idee"><div class="wrap">
-  <h2>L'idée</h2><p class="lead" id="ideeIntro"></p>
+  <h2>Le voyage</h2><p class="lead" id="ideeIntro"></p>
   <div class="cards" id="ideeCartes"></div>
-  <h3 class="idee-acts-titre">Toutes les activités prévues</h3>
-  <div class="idee-acts" id="ideeActs"></div>
 </div></section>
 
 <section id="villa" style="background:var(--white)"><div class="wrap">
-  <h2>La villa</h2>
+  <h2>Les villas</h2><p class="lead">Clique sur 👍 ou 👎. La villa préférée du groupe sera choisie.</p>
   <div id="villaRank"></div>
   <div id="villaOutils"></div>
   <div class="villa-grid" id="villaListe"></div>
@@ -59,35 +62,32 @@
   <div class="villa-note" id="progRappel"></div>
   <div class="days" id="daysNav"></div>
   <div id="daysPanels"></div>
-</div></section>
-
-<section id="activites" style="background:var(--white)"><div class="wrap">
-  <h2>Activités</h2>
+  <h3 class="sous-titre" id="activites">Les activités</h3>
   <div class="act-grid" id="actListe"></div>
 </div></section>
 
-<section id="vols"><div class="wrap">
+<section id="vols" style="background:var(--white)"><div class="wrap">
   <h2>Vols</h2><p class="lead" id="volsIntro"></p>
   <div class="scroll"><table>
-    <thead><tr><th>Départ</th><th>Compagnie</th><th>Prix A/R indicatif</th><th>Billet</th></tr></thead>
+    <thead><tr><th>Aéroport</th><th>Compagnie</th><th>Prix aller-retour</th><th></th></tr></thead>
     <tbody id="volsListe"></tbody>
   </table></div>
   <p class="note" style="margin-top:14px" id="volsNote"></p>
 </div></section>
 
 <section id="budget"><div class="wrap">
-  <h2>Budget</h2>
-  <p class="lead">Choisis ta villa, ton vol et tes activités : le total par personne se calcule tout seul.</p>
+  <h2>Mon budget</h2>
+  <p class="lead">Choisis, et le total pour toi se calcule tout seul.</p>
   <div class="budget-grid">
     <div class="budget-card">
       <label for="bVilla">Villa</label><select id="bVilla"></select>
-      <label for="bPers">Nombre de personnes qui partagent la villa</label><input id="bPers" type="number" min="1" inputmode="numeric"><p id="bAlerte" role="status"></p>
-      <label for="bVol">Vol aller-retour</label><select id="bVol"></select>
-      <fieldset class="b-acts"><legend>Activités</legend><div id="bActs"></div></fieldset>
+      <label for="bPers">On sera combien dans la villa ?</label><input id="bPers" type="number" min="1" inputmode="numeric"><p id="bAlerte" role="status"></p>
+      <label for="bVol">Ton vol</label><select id="bVol"></select>
+      <details class="b-acts"><summary>Tes activités : <b id="bActTotal"></b> (modifier)</summary><div id="bActs"></div></details>
       <p class="note" style="margin-top:14px" id="budgetNote"></p>
     </div>
     <div class="budget-total">
-      <span style="font-size:.85rem;opacity:.8">Ce que ça te coûtera</span>
+      <span style="font-size:.85rem;opacity:.8">Total pour toi, environ</span>
       <div class="amount" id="total">—</div>
       <div style="width:100%;max-width:300px">
         <div class="row"><span id="l1">Villa</span><b id="b1"></b></div>
@@ -100,17 +100,18 @@
 
 <section id="pratique" style="background:var(--white)"><div class="wrap">
   <h2>Infos pratiques</h2>
+  <ol id="datesCles"></ol>
   <div class="practical-grid" id="pratiqueListe"></div>
 </div></section>
 
 <section id="rsvp" class="rsvp"><div class="wrap">
-  <h2>Qui vient ?</h2>
+  <h2>Tu viens ?</h2>
   <p style="opacity:.85;max-width:560px;margin:0 auto" id="rsvpTexte"></p>
   <div id="rsvpForm"></div>
 </div></section>
 
 <script src="prix.js"></script>
-<script src="contenu.js?v=5"></script>
-<script src="app.js?v=7"></script>
+<script src="contenu.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
