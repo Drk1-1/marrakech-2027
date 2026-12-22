@@ -275,6 +275,7 @@ nav.tabs button[data-target=rsvp]{color:var(--terracotta-dark)}
 #rsvpBtn{margin-top:26px;font-size:1.1rem;padding:16px 32px}
 
 .villa-card.indispo .img img{filter:grayscale(1);opacity:.6}
+.villa-card .badge{z-index:1}
 .villa-card.indispo .badge{background:var(--ink-soft)}
 .villa-card.indispo .vote2,.villa-card.indispo .lien-budget,.villa-card.indispo .flag{display:none}
 
