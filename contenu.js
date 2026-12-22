@@ -27,100 +27,97 @@ window.VOYAGE = {
     cartes: [
       { titre: "La villa",  texte: "Piscine, terrasse, de la place pour tout le monde. On rentre toujours au même endroit.", photo: "img/idee-villa.jpg" },
       { titre: "La médina", texte: "Les souks, les rooftops, la place Jemaa el-Fna le soir. Le vrai Marrakech.", photo: "img/idee-medina.jpg" },
-      { titre: "Le désert", texte: "Une soirée à Agafay, sous les étoiles, avec le dîner servi au camp. Transport organisé depuis la villa.", photo: "img/idee-desert.jpg" },
+      { titre: "Le désert", texte: "Une nuit à Agafay, sous les étoiles, avec le dîner servi au camp. Transport organisé depuis la villa.", photo: "img/idee-desert.jpg" },
       { titre: "Le reste",  texte: "Hammam, jardin Majorelle, vallée de l'Ourika. Et des journées tranquilles à la piscine.", photo: "img/idee-reste.jpg" }
     ]
   },
 
   /* ---------- Villas ----------
-     prix = prix total du séjour. alerte = point à vérifier (facultatif). */
+     pers = taille de groupe affichée. max = voyageurs maximum. tarifs = prix total relevé selon le nombre de voyageurs. alerte = point à vérifier (facultatif). */
   villas: {
-    intro: "14 villas pour le 7 au 14 mai 2027, classées selon la taille du groupe : d'abord pour 10 personnes, puis pour 12, puis pour plus de 12. Sur chaque fiche, le détail pour 10, 12 et plus de 12 personnes.",
-    aSavoir: "Le prix d'une villa monte avec le nombre de voyageurs. Regarde la ligne qui correspond à la taille du groupe : ✅ la villa convient, ❌ elle est trop petite. « Prix non relevé » : à vérifier sur l'annonce.",
-    note: "",
     liste: [
       { nom: "Magnifique villa : piscine, hammam & jacuzzi", badge: "👥 Pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1441997579299378688/original/04692b05-bd3e-4d79-8e57-7e297873552f.png",
-        tags: ["5 chambres","10 voyageurs max","Piscine","Hammam","Jacuzzi"], prix: 2715, pers: 10,
+        tags: ["5 chambres","10 voyageurs max","Piscine","Hammam","Jacuzzi"], max: 10, tarifs: { 10: 2715 }, pers: 10,
         texte: "Villa avec piscine, hammam et jacuzzi, à environ 25 minutes de la ville. 4,68/5.",
         alerte: "10 personnes maximum. Prévoir un taxi fiable : la ville est à 25 minutes.",
         groupes: [["10 personnes","✅ 2 715 €"],["12 personnes","❌ 10 max"],["Plus de 12","❌ 10 max"]],
         lien: "https://www.airbnb.fr/rooms/1441997579299378688?adults=10&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "« JARA » Villa, aux portes de Marrakech", badge: "🥇 Top 1 · pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1526031745481039934/original/5eeb7fd8-9817-4891-9ac4-e52d4c953e52.jpeg",
-        tags: ["5 chambres","10 voyageurs max"], prix: 3324, pers: 10,
+        tags: ["5 chambres","10 voyageurs max"], max: 10, tarifs: { 10: 3324 }, pers: 10,
         texte: "À 10 minutes de la médina, à deux pas des golfs Noria, Royal Palm et Samanah, et à 15 minutes de l'aéroport. 4,75/5.",
         alerte: "10 personnes maximum. Lits superposés dans la chambre 5.",
         groupes: [["10 personnes","✅ 3 324 €"],["12 personnes","❌ 10 max"],["Plus de 12","❌ 10 max"]],
         lien: "https://www.airbnb.fr/rooms/1526031745481039934?adults=10&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "ARIA, villa d'exception, 5 suites", badge: "🥈 Top 2 · pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1606091149614059072/original/b2236d95-33e8-4c18-bc06-e7309ac1c2c5.jpeg",
-        tags: ["5 chambres","11 voyageurs max"], prix: 3765, pers: 10,
+        tags: ["5 chambres","11 voyageurs max"], max: 11, tarifs: { 10: 3765 }, pers: 10,
         texte: "Villa d'exception de 1 300 m² imaginée par un architecte de renom, avec 5 suites. 5,0/5.",
         alerte: "11 personnes maximum.",
         groupes: [["10 personnes","✅ 3 765 €"],["12 personnes","❌ 11 max"],["Plus de 12","❌ 11 max"]],
         lien: "https://www.airbnb.fr/rooms/1606091149614059072?adults=10&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Lotissement privé et sécurisé, piscine chauffée, personnel complet", badge: "🥉 Top 3 · pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1552392003819381320/original/ee9ecdda-01f8-4493-8158-a04b2bb33512.jpeg",
-        tags: ["5 chambres","12 voyageurs max","Piscine chauffée","Personnel complet"], prix: 4239, pers: 10,
+        tags: ["5 chambres","12 voyageurs max","Piscine chauffée","Personnel complet"], max: 12, tarifs: { 10: 4239, 12: 4519 }, pers: 10,
         texte: "Dans un lotissement privé et sécurisé à Chrifia, en dehors de la médina. 4,59/5.",
         alerte: "Personnel complet : vérifier ce qui est compris dans le prix.",
         groupes: [["10 personnes","✅ 4 239 €"],["12 personnes","✅ 4 519 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1552392003819381320?adults=10&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa avec piscine et padel privé", badge: "🎾 Padel privé · pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1810170264740377199/original/f0125618-d279-4429-8ff8-1594f9548fa1.jpeg",
-        tags: ["5 chambres","12 voyageurs max","Piscine","Padel privé"], prix: 3100, pers: 12,
+        tags: ["5 chambres","12 voyageurs max","Piscine","Padel privé"], max: 12, tarifs: { 10: 3100, 12: 3100 }, pers: 12,
         texte: "Sur la route de l'Ourika, à moins de 20 minutes du centre de Marrakech. 5,0/5.",
         alerte: "12 personnes maximum.",
         groupes: [["10 personnes","✅ 3 100 €"],["12 personnes","✅ 3 100 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1810170264740377199?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Signature, 6 suites, piscine chauffée et hammam", badge: "👥 Pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1710150898631709812/original/3bd2cd6e-3825-4d74-8185-5eccdda1ab09.jpeg",
-        tags: ["6 chambres","12 voyageurs max","Piscine chauffée","Hammam"], prix: 3348, pers: 12,
+        tags: ["6 chambres","12 voyageurs max","Piscine chauffée","Hammam"], max: 12, tarifs: { 10: 3348, 12: 3348 }, pers: 12,
         texte: "Villa entièrement privée, avec conciergerie joignable 24h/24. 5,0/5.",
         alerte: "12 personnes maximum. La médina est à environ 90 minutes à pied : prévoir voiture ou taxi.",
         groupes: [["10 personnes","✅ 3 348 €"],["12 personnes","✅ 3 348 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1710150898631709812?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Awal, 6 suites, piscine chauffée et jacuzzi", badge: "🥇 Top 1 · pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTM1NTcyMDA4MzkxNjQ1NTMwNA==/original/95842d43-78a8-4dd0-9c74-38be62a6a926.jpeg",
-        tags: ["6 chambres","12 voyageurs max","Piscine chauffée","Jacuzzi"], prix: 4200, pers: 12,
+        tags: ["6 chambres","12 voyageurs max","Piscine chauffée","Jacuzzi"], max: 12, tarifs: { 10: 4200, 12: 4200 }, pers: 12,
         texte: "À environ 20 minutes du centre en voiture. 4,33/5.",
         alerte: "12 personnes maximum. Voiture indispensable. Note la plus basse de la liste (4,33).",
         groupes: [["10 personnes","✅ 4 200 €"],["12 personnes","✅ 4 200 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1355720083916455304?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Argan Golf, piscine chauffable, 6 suites", badge: "🥈 Top 2 · pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1692689686080301167/original/6978dac8-692e-44a2-9872-665a6751ab8c.jpeg",
-        tags: ["6 chambres","12 voyageurs max","Piscine chauffable","Golf"], prix: 4231, pers: 12,
+        tags: ["6 chambres","12 voyageurs max","Piscine chauffable","Golf"], max: 12, tarifs: { 10: 4231, 12: 4231 }, pers: 12,
         texte: "À 10 minutes de l'aéroport et 15 minutes du centre-ville. 5,0/5.",
         alerte: "12 personnes maximum. Piscine « chauffable » : vérifier si le chauffage est compris.",
         groupes: [["10 personnes","✅ 4 231 €"],["12 personnes","✅ 4 231 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1692689686080301167?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Fadoua", badge: "🎬 Cinéma privé", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1670252444721789062/original/36d5fe13-d1d3-41d4-a586-57b491194c43.jpeg",
-        tags: ["6 chambres", "12 voyageurs max", "Piscine chauffée", "Jacuzzi"], prix: 6983,
+        tags: ["6 chambres", "12 voyageurs max", "Piscine chauffée", "Jacuzzi"], max: 12, tarifs: { 12: 6983 },
         texte: "Villa de luxe toute neuve, proche du centre-ville, avec piscine et jacuzzi chauffés et cinéma privé. Ménage quotidien. 5,0/5.",
         alerte: "12 personnes maximum : trop petite pour un groupe de 13 à 16. Prix pour 12 voyageurs.",
         pers: 12,
         groupes: [["10 personnes","Prix non relevé"],["12 personnes","✅ 6 983 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1670252444721789062?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Izia", badge: "👥 Jusqu'à 14 personnes", photo: "img/villa-izia.jpg",
-        tags: ["6 chambres", "14 voyageurs max", "Piscine chauffée"], prix: 2727,
+        tags: ["6 chambres", "14 voyageurs max", "Piscine chauffée"], max: 14, tarifs: { 14: 2727 },
         texte: "Grand jardin paysager de 2 500 m² et piscine chauffée de 10 × 6 m, au calme. 4,7/5.",
         alerte: "14 personnes maximum, et à 13 km du centre, sur la route de Fès.",
         pers: 14,
         groupes: [["10 et 12 personnes","Prix non relevé"],["Plus de 12","✅ 2 727 € à 14 · 14 max"]],
         lien: "https://www.airbnb.fr/rooms/1449161327187098235?adults=14&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa de luxe privée à Argan Golf", badge: "⛳ Resort de golf", photo: "img/villa-argan-luxe.jpg",
-        tags: ["5 chambres", "16 voyageurs", "Piscine", "Salle de sport"], prix: 3444,
+        tags: ["5 chambres", "16 voyageurs", "Piscine", "Salle de sport"], max: 16, tarifs: { 15: 3444 },
         texte: "Dans un complexe de golf sécurisé, à 10 min du centre et près de l'aéroport. 8 grands lits doubles. 5/5.",
         pers: 15,
         groupes: [["10 et 12 personnes","Prix non relevé"],["Plus de 12","✅ 3 444 € à 15 · 16 max"]],
         lien: "https://www.airbnb.fr/rooms/1813919795109458739?adults=15&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa piscine chauffée, jacuzzi et personnel complet", badge: "👥 Pour 16 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1534992846711174984/original/a910bdb4-7fa0-4fb6-a778-68b7f50c34e7.jpeg",
-        tags: ["7 chambres","16 voyageurs","Piscine chauffée","Jacuzzi"], prix: 5680, pers: 16,
+        tags: ["7 chambres","16 voyageurs","Piscine chauffée","Jacuzzi"], max: 16, tarifs: { 10: 5050, 12: 5260, 14: 5470, 16: 5680 }, pers: 16,
         texte: "Domaine privé d'un hectare sur la route de Fès, à 20 minutes du centre. 4,77/5.",
         alerte: "À 20 minutes du centre. Personnel complet : vérifier ce qui est compris.",
         groupes: [["10 personnes","✅ 5 050 €"],["12 personnes","✅ 5 260 €"],["Plus de 12","✅ 5 470 € à 14 · 5 680 € à 16"]],
         lien: "https://www.airbnb.fr/rooms/1534992846711174984?adults=16&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Oasis Villa, cinéma et personnel complet", badge: "🎬 Cinéma · pour 14 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1430463654530236475/original/30f865f8-6e2e-4b87-9029-d31662f529e3.jpeg",
-        tags: ["6 chambres","16 voyageurs","Cinéma","Personnel complet"], prix: 6108, pers: 14,
+        tags: ["6 chambres","16 voyageurs","Cinéma","Personnel complet"], max: 16, tarifs: { 10: 5548, 12: 5828, 14: 6108, 16: 6388 }, pers: 14,
         texte: "À quelques minutes du centre-ville. 4,88/5.",
         alerte: "Personnel complet : vérifier ce qui est compris dans le prix.",
         groupes: [["10 personnes","✅ 5 548 €"],["12 personnes","✅ 5 828 €"],["Plus de 12","✅ 6 108 € à 14 · 6 388 € à 16"]],
         lien: "https://www.airbnb.fr/rooms/1430463654530236475?adults=14&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Prestige, 9 suites", badge: "🛏️ 9 suites", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1608277397284180770/original/578d0cf6-ff65-49a5-9799-126079d0ea9a.png",
-        tags: ["9 chambres", "16 voyageurs max", "Piscine", "Hammam"], prix: 7020,
+        tags: ["9 chambres", "16 voyageurs max", "Piscine", "Hammam"], max: 16, tarifs: { 13: 6670, 15: 7020 },
         texte: "Villa moderne de 9 suites avec salle de bain privée, dans le quartier résidentiel de Targa, à 15 min de Guéliz. Grand jardin avec barbecue et piscine. 4,9/5.",
         alerte: "Hammam en supplément. Conciergerie sur place : vérifier ce qui est compris.",
         pers: 15,
@@ -133,7 +130,7 @@ window.VOYAGE = {
      Un créneau nommé "En option" s'affiche dans une autre couleur. */
   programme: {
     intro: "Huit jours entre souks, piscine, montagne et désert : de quoi tout voir sans jamais courir.",
-    rappel: "<b>Rien n'est figé.</b> Ce programme est une proposition, pas un planning définitif : il bougera selon les envies du groupe, la météo et la forme de chacun. Personne n'est obligé de tout faire, et chaque idée est la bienvenue avant ou pendant le voyage. Les activités marquées « en option » sont à voter.",
+    rappel: "<b>Rien n'est figé.</b> Ce programme est une proposition, pas un planning définitif : il bougera selon les envies du groupe, la météo et la forme de chacun. Personne n'est obligé de tout faire, et chaque idée est la bienvenue avant ou pendant le voyage. Les activités marquées « en option » se décident ensemble.",
     jours: [
       { court: "Ven 7", titre: "On pose les valises", date: "Vendredi 7 mai", creneaux: [
         ["Journée", "Arrivées échelonnées à Marrakech-Ménara. Les premiers récupèrent les voitures de location et font les courses pour la semaine : fruits, pain, thé à la menthe, de quoi tenir les apéros."],
@@ -241,7 +238,7 @@ window.VOYAGE = {
   /* ---------- Budget ---------- */
   budget: {
     personnesParDefaut: 15,
-    note: "Prix des villas et vols : relevés sur Airbnb et Skyscanner. Voitures : prix Kayak + essence estimée, sans assurance. Activités : estimations à confirmer. Repas et assurance non comptés."
+    note: "Prix des villas et vols : relevés sur Airbnb, Skyscanner et Booking.com, ils peuvent bouger. Voitures : prix Kayak + essence estimée, sans assurance. Activités : estimations à confirmer. Repas et assurance non comptés."
   },
 
   /* ---------- Infos pratiques ---------- */
@@ -257,7 +254,7 @@ window.VOYAGE = {
 
   /* ---------- Qui vient ? ---------- */
   reponse: {
-    texte: "Réponds en 30 secondes : oui, peut-être, ou non. Ça nous permet de caler la taille de la villa et des voitures. Les réponses arrivent directement dans Tally.",
+    texte: "Réponds en 30 secondes : oui, peut-être, ou non. Ça nous permet de caler la taille de la villa et des voitures.",
     formulaire: "https://tally.so/r/layRPp",
     integre: "https://tally.so/embed/layRPp?alignLeft=1&hideTitle=1&transparentBackground=1"   // formulaire affiché dans la page (laisser "" pour juste un bouton)
   }
