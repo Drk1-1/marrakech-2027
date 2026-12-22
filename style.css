@@ -298,3 +298,40 @@ nav.tabs button[data-target=rsvp]{color:var(--terracotta-dark)}
   .rsvp-frame{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Version simplifiée ===== */
+.debut{padding-bottom:0}
+#etapes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+#etapes li{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--white);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+#etapes li>div{flex:1}
+#etapes h3{color:var(--blue-deep);font-size:1.15rem;margin-bottom:4px}
+#etapes p{color:var(--ink-soft);font-size:.95rem}
+#etapes .num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue-deep);color:var(--white);font-weight:700}
+.sous-titre{margin:44px 0 16px;color:var(--blue-deep);font-size:1.4rem}
+#villa p.lead,#budget p.lead{margin-bottom:20px}
+.villa-card .plus{color:var(--ink-soft);font-size:.9rem;margin:4px 0 10px}
+.villa-card .price{margin:0;font-size:1rem;font-weight:400;color:var(--ink)}
+.villa-card .price b{font-size:1.45rem;color:var(--terracotta-dark)}
+.villa-card .price small{display:block;font-size:.85rem;color:var(--ink-soft)}
+.villa-card details{margin:8px 0;font-size:.92rem}
+details summary{cursor:pointer;color:var(--blue);font-weight:600;padding:10px 0}
+.villa-card .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:auto}
+.villa-card .actions .btn{margin:0}
+.villa-card .lien-budget{margin:0}
+.moins{display:inline-block;background:var(--sand-dark);border-radius:999px;padding:2px 10px;font-size:.78rem;white-space:nowrap}
+.b-acts summary{color:var(--ink);font-weight:400}
+#datesCles{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 26px}
+#datesCles li{border-top:3px solid var(--terracotta);padding-top:10px}
+#datesCles b{display:block;color:var(--blue-deep)}
+#datesCles span{color:var(--ink-soft);font-size:.92rem}
+@media (max-width:700px){
+  #etapes{grid-template-columns:1fr;gap:12px}
+  #etapes li{flex-direction:row;flex-wrap:wrap;padding:16px}
+  #etapes li>div{flex:1 1 200px}
+  #etapes .btn{width:100%;text-align:center}
+  #datesCles{grid-template-columns:1fr 1fr}
+  #vols .moins{margin-left:6px}
+  #actListe{gap:10px}
+  #actListe > span{padding:12px 18px;border-radius:20px}
+  .puces span{flex-basis:100%}
+}
