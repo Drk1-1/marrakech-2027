@@ -22,6 +22,13 @@ window.VOYAGE = {
   depart: "2027-05-07T09:00:00+01:00",           // pour le compte à rebours
   photoAccueil: { src: "img/hero.jpg", alt: "Coucher de soleil sur la médina de Marrakech" },
 
+  /* ---------- Les 3 choses à faire ---------- */
+  etapes: [
+    { titre: "Vote pour la villa", texte: "Dis oui ou non sur les villas qui te plaisent.", lien: "#villa", bouton: "Voir les villas" },
+    { titre: "Regarde ton budget", texte: "Choisis ta villa et ton vol, le total se calcule tout seul.", lien: "#budget", bouton: "Calculer" },
+    { titre: "Dis-nous si tu viens", texte: "Oui, peut-être ou non : 30 secondes.", lien: "#rsvp", bouton: "Répondre" }
+  ],
+
   /* ---------- L'idée ---------- */
   idee: {
     intro: "Une semaine tranquille : une grande villa avec piscine comme camp de base, et quatre ambiances à portée de main.",
@@ -40,19 +47,19 @@ window.VOYAGE = {
       { nom: "Magnifique villa : piscine, hammam & jacuzzi", badge: "👥 Pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1441997579299378688/original/04692b05-bd3e-4d79-8e57-7e297873552f.png",
         tags: ["5 chambres","10 voyageurs max","Piscine","Hammam","Jacuzzi"], max: 10, tarifs: { 10: 2715 }, pers: 10,
         texte: "Villa avec piscine, hammam et jacuzzi, à environ 25 minutes de la ville. 4,68/5.",
-        alerte: "10 personnes maximum. Prévoir un taxi fiable : la ville est à 25 minutes.",
+        alerte: "Prévoir un taxi fiable : la ville est à 25 minutes.",
         groupes: [["10 personnes","✅ 2 715 €"],["12 personnes","❌ 10 max"],["Plus de 12","❌ 10 max"]],
         lien: "https://www.airbnb.fr/rooms/1441997579299378688?adults=10&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "« JARA » Villa, aux portes de Marrakech", badge: "🥇 Top 1 · pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1526031745481039934/original/5eeb7fd8-9817-4891-9ac4-e52d4c953e52.jpeg",
         tags: ["5 chambres","10 voyageurs max"], max: 10, tarifs: { 10: 3324 }, pers: 10,
         texte: "À 10 minutes de la médina, à deux pas des golfs Noria, Royal Palm et Samanah, et à 15 minutes de l'aéroport. 4,75/5.",
-        alerte: "10 personnes maximum. Lits superposés dans la chambre 5.",
+        alerte: "Lits superposés dans la chambre 5.",
         groupes: [["10 personnes","✅ 3 324 €"],["12 personnes","❌ 10 max"],["Plus de 12","❌ 10 max"]],
         lien: "https://www.airbnb.fr/rooms/1526031745481039934?adults=10&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "ARIA, villa d'exception, 5 suites", badge: "🥈 Top 2 · pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1606091149614059072/original/b2236d95-33e8-4c18-bc06-e7309ac1c2c5.jpeg",
         tags: ["5 chambres","11 voyageurs max"], max: 11, tarifs: { 10: 3765 }, pers: 10,
         texte: "Villa d'exception de 1 300 m² imaginée par un architecte de renom, avec 5 suites. 5,0/5.",
-        alerte: "11 personnes maximum.",
+        alerte: "",
         groupes: [["10 personnes","✅ 3 765 €"],["12 personnes","❌ 11 max"],["Plus de 12","❌ 11 max"]],
         lien: "https://www.airbnb.fr/rooms/1606091149614059072?adults=10&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Lotissement privé et sécurisé, piscine chauffée, personnel complet", badge: "🥉 Top 3 · pour 10 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1552392003819381320/original/ee9ecdda-01f8-4493-8158-a04b2bb33512.jpeg",
@@ -64,38 +71,38 @@ window.VOYAGE = {
       { nom: "Villa avec piscine et padel privé", badge: "🎾 Padel privé · pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1810170264740377199/original/f0125618-d279-4429-8ff8-1594f9548fa1.jpeg",
         tags: ["5 chambres","12 voyageurs max","Piscine","Padel privé"], max: 12, tarifs: { 10: 3100, 12: 3100 }, pers: 12,
         texte: "Sur la route de l'Ourika, à moins de 20 minutes du centre de Marrakech. 5,0/5.",
-        alerte: "12 personnes maximum.",
+        alerte: "",
         groupes: [["10 personnes","✅ 3 100 €"],["12 personnes","✅ 3 100 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1810170264740377199?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Signature, 6 suites, piscine chauffée et hammam", badge: "👥 Pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1710150898631709812/original/3bd2cd6e-3825-4d74-8185-5eccdda1ab09.jpeg",
         tags: ["6 chambres","12 voyageurs max","Piscine chauffée","Hammam"], max: 12, tarifs: { 10: 3348, 12: 3348 }, pers: 12,
         texte: "Villa entièrement privée, avec conciergerie joignable 24h/24. 5,0/5.",
-        alerte: "12 personnes maximum. La médina est à environ 90 minutes à pied : prévoir voiture ou taxi.",
+        alerte: "La médina est à environ 90 minutes à pied : prévoir voiture ou taxi.",
         groupes: [["10 personnes","✅ 3 348 €"],["12 personnes","✅ 3 348 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1710150898631709812?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Awal, 6 suites, piscine chauffée et jacuzzi", badge: "🥇 Top 1 · pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTM1NTcyMDA4MzkxNjQ1NTMwNA==/original/95842d43-78a8-4dd0-9c74-38be62a6a926.jpeg",
         tags: ["6 chambres","12 voyageurs max","Piscine chauffée","Jacuzzi"], max: 12, tarifs: { 10: 4200, 12: 4200 }, pers: 12,
         texte: "À environ 20 minutes du centre en voiture. 4,33/5.",
-        alerte: "12 personnes maximum. Voiture indispensable. Note la plus basse de la liste (4,33).",
+        alerte: "Voiture indispensable. Note la plus basse de la liste (4,33).",
         groupes: [["10 personnes","✅ 4 200 €"],["12 personnes","✅ 4 200 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1355720083916455304?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Argan Golf, piscine chauffable, 6 suites", badge: "🥈 Top 2 · pour 12 personnes", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1692689686080301167/original/6978dac8-692e-44a2-9872-665a6751ab8c.jpeg",
         tags: ["6 chambres","12 voyageurs max","Piscine chauffable","Golf"], max: 12, tarifs: { 10: 4231, 12: 4231 }, pers: 12,
         texte: "À 10 minutes de l'aéroport et 15 minutes du centre-ville. 5,0/5.",
-        alerte: "12 personnes maximum. Piscine « chauffable » : vérifier si le chauffage est compris.",
+        alerte: "Piscine « chauffable » : vérifier si le chauffage est compris.",
         groupes: [["10 personnes","✅ 4 231 €"],["12 personnes","✅ 4 231 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1692689686080301167?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Fadoua", badge: "🎬 Cinéma privé", photo: "https://a0.muscache.com/im/pictures/hosting/Hosting-1670252444721789062/original/36d5fe13-d1d3-41d4-a586-57b491194c43.jpeg",
         tags: ["6 chambres", "12 voyageurs max", "Piscine chauffée", "Jacuzzi"], max: 12, tarifs: { 12: 6983 },
         texte: "Villa de luxe toute neuve, proche du centre-ville, avec piscine et jacuzzi chauffés et cinéma privé. Ménage quotidien. 5,0/5.",
-        alerte: "12 personnes maximum : trop petite pour un groupe de 13 à 16. Prix pour 12 voyageurs.",
+        alerte: "",
         pers: 12,
         groupes: [["10 personnes","Prix non relevé"],["12 personnes","✅ 6 983 €"],["Plus de 12","❌ 12 max"]],
         lien: "https://www.airbnb.fr/rooms/1670252444721789062?adults=12&check_in=2027-05-07&check_out=2027-05-14" },
       { nom: "Villa Izia", badge: "👥 Jusqu'à 14 personnes", photo: "img/villa-izia.jpg",
         tags: ["6 chambres", "14 voyageurs max", "Piscine chauffée"], max: 14, tarifs: { 14: 2727 },
         texte: "Grand jardin paysager de 2 500 m² et piscine chauffée de 10 × 6 m, au calme. 4,7/5.",
-        alerte: "14 personnes maximum, et à 13 km du centre, sur la route de Fès.",
+        alerte: "À 13 km du centre, sur la route de Fès.",
         pers: 14,
         groupes: [["10 et 12 personnes","Prix non relevé"],["Plus de 12","✅ 2 727 € à 14 · 14 max"]],
         lien: "https://www.airbnb.fr/rooms/1449161327187098235?adults=14&check_in=2027-05-07&check_out=2027-05-14" },
@@ -131,10 +138,10 @@ window.VOYAGE = {
      Un créneau nommé "En option" s'affiche dans une autre couleur. */
   programme: {
     intro: "Huit jours entre souks, piscine, montagne et désert : de quoi tout voir sans jamais courir.",
-    rappel: "<b>Rien n'est figé.</b> Ce programme est une proposition, pas un planning définitif : il bougera selon les envies du groupe, la météo et la forme de chacun. Personne n'est obligé de tout faire, et chaque idée est la bienvenue avant ou pendant le voyage. Les activités marquées « en option » se décident ensemble.",
+    rappel: "<b>Rien n'est figé.</b> C'est une proposition : chacun fait ce qu'il veut, et on s'adapte à la météo et aux envies.",
     jours: [
       { court: "Ven 7", titre: "On pose les valises", date: "Vendredi 7 mai", creneaux: [
-        ["Journée", "Arrivées échelonnées à Marrakech-Ménara. Les premiers récupèrent les voitures de location et font les courses pour la semaine : fruits, pain, thé à la menthe, de quoi tenir les apéros."],
+        ["Journée", "Arrivées échelonnées à Marrakech-Ménara. Les premiers font les courses pour la semaine : fruits, pain, thé à la menthe, de quoi tenir les apéros."],
         ["Fin d'après-midi", "Découverte de la villa, choix des chambres, premier plongeon. On sent déjà la chaleur douce de mai et l'odeur des orangers."],
         ["Soir", "Dîner simple à la villa, tous autour de la table pour la première fois, et on traîne au bord de la piscine sous les étoiles."]
       ]},
@@ -150,7 +157,7 @@ window.VOYAGE = {
         ["Soir", "Soirée à la villa : on cuisine ensemble, jeux, playlist et longues discussions."]
       ]},
       { court: "Lun 10", titre: "Bol d'air dans l'Atlas", date: "Lundi 10 mai", creneaux: [
-        ["Matin", "Un chauffeur vient nous chercher à la villa pour la vallée de l'Ourika (environ 1 h). On laisse les voitures : la route grimpe, les villages berbères apparaissent, l'air devient frais."],
+        ["Matin", "Un chauffeur vient nous chercher à la villa pour la vallée de l'Ourika (environ 1 h). La route grimpe, les villages berbères apparaissent, l'air devient frais."],
         ["Midi", "Déjeuner les pieds presque dans la rivière : tajine sur une terrasse au bord de l'eau."],
         ["Après-midi", "Petite rando vers les cascades, pour ceux qui veulent. Les autres profitent de la rivière à l'ombre."],
         ["En option", "Accrobranche et tyroliennes au pied de l'Atlas, pour les plus aventureux."],
@@ -163,7 +170,7 @@ window.VOYAGE = {
       ]},
       { court: "Mer 12", titre: "Nuit dans le désert", date: "Mercredi 12 mai", creneaux: [
         ["Matin", "Matinée tranquille à la villa, on prépare un petit sac pour la nuit."],
-        ["Après-midi", "Transfert organisé vers le désert d'Agafay (environ 45 min), les voitures restent à la villa : un paysage lunaire de collines de pierre, avec l'Atlas en toile de fond."],
+        ["Après-midi", "Transfert organisé vers le désert d'Agafay (environ 45 min) : un paysage lunaire de collines de pierre, avec l'Atlas en toile de fond."],
         ["En option", "Quad ou balade à dos de dromadaire avant le coucher du soleil."],
         ["Soir", "Coucher de soleil sur les dunes de pierre, dîner au camp, feu, musique, puis une nuit sous tente avec un ciel plein d'étoiles."]
       ]},
@@ -174,7 +181,7 @@ window.VOYAGE = {
       ]},
       { court: "Ven 14", titre: "Retour", date: "Vendredi 14 mai", creneaux: [
         ["Matin", "Petit-déjeuner, rangement de la villa et remise des clés."],
-        ["Journée", "Retour des voitures et vols échelonnés. On repart bronzés, avec des épices plein la valise et l'envie de revenir."]
+        ["Journée", "Vols échelonnés. On repart bronzés, avec des épices plein la valise et l'envie de revenir."]
       ]}
     ]
   },
@@ -200,8 +207,8 @@ window.VOYAGE = {
 
   /* ---------- Vols ---------- */
   vols: {
-    intro: "Chacun réserve et paie son propre vol, au départ de Paris. Pense à viser une arrivée et un retour proches des horaires du groupe.",
-    note: "Tous les vols sont directs (sans escale), à l'aller comme au retour. Quand l'aller et le retour sont sur deux compagnies différentes, c'est écrit. Prix aller-retour par personne, les plus bas trouvés sur Booking.com (aller le 7 mai, retour le 14 mai 2027) : ils bougent chaque jour, à vérifier avant de réserver.",
+    intro: "Chacun réserve et paie son vol, en mars 2027, au départ de Paris. Vise des horaires proches de ceux du groupe.",
+    note: "Vols directs, prix aller-retour par personne trouvés sur Booking.com. Ils changent tous les jours : vérifie avant de réserver.",
     liste: [
       { id: "ryanair-transavia", depart: "Aller Beauvais, retour Orly",   compagnie: "Aller Ryanair, retour Transavia",          prix: 154, lien: "https://flights.booking.com/flights/PAR.CITY-RAK.AIRPORT/?type=ROUNDTRIP&adults=1&cabinClass=ECONOMY&from=PAR.CITY&to=RAK.AIRPORT&depart=2027-05-07&return=2027-05-14&sort=CHEAPEST&stops=0&locale=fr" },
       { id: "easyjet-transavia", depart: "Aller Roissy CDG, retour Orly",   compagnie: "Aller easyJet, retour Transavia",          prix: 166, lien: "https://flights.booking.com/flights/PAR.CITY-RAK.AIRPORT/?type=ROUNDTRIP&adults=1&cabinClass=ECONOMY&from=PAR.CITY&to=RAK.AIRPORT&depart=2027-05-07&return=2027-05-14&sort=CHEAPEST&stops=0&locale=fr" },
@@ -215,16 +222,20 @@ window.VOYAGE = {
   /* ---------- Budget ---------- */
   budget: {
     personnesParDefaut: 15,
-    note: "Prix des villas et vols : relevés sur Airbnb et Booking.com, ils peuvent bouger. Activités : estimations à confirmer. Repas et assurance non comptés."
+    note: "Ce sont des estimations. Les repas, l'assurance et les déplacements sur place ne sont pas comptés."
   },
 
   /* ---------- Infos pratiques ---------- */
+  datesCles: [
+    ["Début janvier", "Tu réponds si tu viens"],
+    ["Février", "Tu verses un acompte pour la villa"],
+    ["Mars", "Tu réserves ton vol"],
+    ["7 mai", "On décolle"]
+  ],
   pratique: [
-    { titre: "Réponse & acompte", texte: "Réponse ferme attendue début janvier 2027. Un acompte sera demandé pour réserver la villa en février." },
     { titre: "Désistement", texte: "<b>Aucun remboursement</b> en cas de désistement. Si tu ne peux plus venir, ta part reste due, sauf si tu trouves quelqu'un pour te remplacer." },
     { titre: "Passeport", texte: "<b>Passeport obligatoire</b>, valide pendant tout le séjour (idéalement encore 6 mois après le retour). Vérifie-le dès maintenant pour avoir le temps de le refaire si besoin.<br>Sites officiels : <a href='https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-entree-sejour' target='_blank' rel='noopener'>France Diplomatie (Maroc)</a> · <a href='https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc' target='_blank' rel='noopener'>Maroc (Affaires étrangères)</a>" },
     { titre: "Venir accompagné", texte: "Tu peux venir avec <b>une personne de plus</b>, à condition qu'elle soit sérieuse et motivée par le voyage, tant qu'on ne dépasse pas <b>18 à 20 personnes</b> au total. Préviens-nous avant de répondre au formulaire, pour qu'on puisse caler la villa." },
-    { titre: "Vols", texte: "Réservation en mars 2027, chacun de son côté. Vise des horaires proches de ceux du groupe." },
     
   ],
 
