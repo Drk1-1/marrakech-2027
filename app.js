@@ -135,7 +135,7 @@
   /* ---- Votes ----
      Compteurs partagés (abacus). Le service refuse plus de 30 demandes d'affilée :
      tout passe par une file d'attente, qui réessaie quand il dit « trop vite ». */
-  var API = "https://abacus.jasoncameron.dev/", NS = "/marrakech2027v2/", file = [], occupe = 0, mem = {};
+  var API = "https://abacus.jasoncameron.dev/", NS = "/marrakech2027v3/", file = [], occupe = 0, mem = {};
   function choix(k, v) {
     if (v !== undefined) { mem[k] = v; try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
     if (k in mem) return mem[k];
@@ -168,7 +168,7 @@
     it.box.innerHTML = '<button type="button" data-v="o"></button><button type="button" data-v="n"></button><p role="status"></p>';
     it.box.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || it.envoi || !it.pret) return;
-      var k = "vote2:" + it.id, avant = choix(k), v = b.dataset.v, apres = avant === v ? "" : v;
+      var k = "vote3:" + it.id, avant = choix(k), v = b.dataset.v, apres = avant === v ? "" : v;
       it.envoi = true; it.msg = "Envoi…"; peindre(it);
       var etape = avant ? appel("hit", it.id + "u" + avant, true).then(function () { it[avant] = Math.max(0, it[avant] - 1); choix(k, ""); }) : Promise.resolve();
       etape.then(function () {
@@ -180,7 +180,7 @@
     return it;
   });
   function peindre(it) {
-    var moi = choix("vote2:" + it.id);
+    var moi = choix("vote3:" + it.id);
     [["o", "👍 Oui"], ["n", "👎 Non"]].forEach(function (d) {
       var b = it.box.querySelector("[data-v=" + d[0] + "]");
       b.textContent = d[1] + " · " + (it.pret ? it[d[0]] : "…");
