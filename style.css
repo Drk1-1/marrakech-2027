@@ -233,3 +233,63 @@ footer{padding:36px 0;text-align:center;color:var(--ink-soft);font-size:.85rem}
   line-height: 1.4;
   color: #2a2118;
 }
+
+/* ===== Améliorations de décembre 2026 ===== */
+html{scroll-padding-top:58px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+#ideeCartes{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){#ideeCartes{grid-template-columns:repeat(2,1fr)}}
+#rsvp h2{color:var(--white)}
+nav.tabs .wrap{scrollbar-width:none}
+nav.tabs button[data-target=rsvp]{color:var(--terracotta-dark)}
+.villa-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.villa-card .price small{font-size:.8rem;font-weight:400}
+.grp{list-style:none;margin:12px 0 0;font-size:.85rem}
+.grp li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--sand-dark)}
+.grp b{text-align:right}
+
+#villaRank{margin:20px 0;padding:20px 22px;border-radius:var(--radius);background:var(--sand)}
+#villaRank h3{color:var(--blue-deep);font-size:1.15rem;margin-bottom:6px}
+#villaRank ol{padding-left:22px}
+#villaRank li{padding:4px 0}
+#villaRank li button{background:none;border:none;font:inherit;color:var(--blue);text-decoration:underline;text-align:left;cursor:pointer;padding:4px 10px 4px 0}
+#villaRank li b{white-space:nowrap}
+#villaOutils{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:22px;font-size:.92rem}
+.puces{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.puces button{min-width:44px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--terracotta);background:var(--white);color:var(--terracotta-dark);font:inherit;font-weight:600;cursor:pointer}
+.puces button[aria-pressed=true]{background:var(--terracotta-dark);color:var(--white)}
+#villaTri{min-height:44px;margin-left:6px;padding:8px 12px;border:1px solid var(--sand-dark);border-radius:8px;background:var(--sand);color:var(--ink);font-size:1rem}
+.vote2{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.vote2 button{--c:#15703a;flex:1;min-height:46px;padding:10px 12px;border-radius:999px;border:2px solid var(--c);background:var(--white);color:var(--c);font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
+.vote2 button[data-v=n]{--c:#b3261e}
+.vote2 button[aria-pressed=true]{background:var(--c);color:#fff}
+.vote2 button:disabled{opacity:.6;cursor:default}
+.vote2 p{flex-basis:100%;margin:0;font-size:.85rem}
+.vote2 p:empty,#bAlerte:empty{display:none}
+.lien-budget{background:none;border:none;font:inherit;font-size:.9rem;color:var(--blue);text-decoration:underline;padding:10px 0;margin-bottom:6px;cursor:pointer}
+#bAlerte{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--sand);font-size:.9rem}
+.btn.petit{padding:9px 16px;font-size:.88rem;white-space:nowrap}
+.btn{background:var(--terracotta-dark)}
+.btn:hover{background:#87391f}
+#rsvpBtn{margin-top:26px;font-size:1.1rem;padding:16px 32px}
+
+@media (max-width:700px){
+  section{padding:48px 0}
+  .wrap{padding:0 18px}
+  #ideeCartes{grid-template-columns:1fr}
+  /* Vols : une fiche par vol au lieu d'un tableau qui déborde */
+  #vols table,#vols tbody,#vols tr,#vols td{display:block}
+  #vols thead{display:none}
+  #vols table{background:none;box-shadow:none;overflow:visible}
+  #vols tr,#vols tbody tr:nth-child(even){background:var(--white);border-radius:var(--radius);padding:14px 18px;margin-bottom:14px;border:1px solid var(--sand-dark)}
+  #vols td{display:flex;justify-content:space-between;gap:16px;border:none;padding:5px 0;text-align:right}
+  #vols td[data-t]::before{content:attr(data-t);color:var(--ink-soft);text-align:left}
+  #vols td .btn{width:100%;text-align:center;margin-top:6px}
+  .puces{gap:6px}
+  .puces button{padding:8px 12px}
+  .budget-card{padding:20px}
+  /* Le formulaire s'ouvre en pleine page avec le bouton */
+  .rsvp-frame{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
