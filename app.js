@@ -206,25 +206,78 @@
   });
   classement(); rangeVillas();
 
+  /* ---- Activités choisies : communes au programme et au budget ---- */
+  var ACTS = V.activites.liste, JOURS = V.programme.jours, pris = {}, garde = {};
+  try { garde = JSON.parse(localStorage.getItem("activites1")) || {}; } catch (e) {}
+  ACTS.forEach(function (a) { pris[a.id] = a.id in garde ? !!garde[a.id] : a.coche; });
+  function act(id) { return ACTS.filter(function (a) { return a.id === id; })[0]; }
+  function prixAct(a) { return a.prix ? "≈ " + eur(a.prix) : "Gratuit"; }
+  function lienAct(a) { return '<a href="' + esc(a.lien) + '" target="_blank" rel="noopener">' + (a.bouton || "Voir sur GetYourGuide") + "</a>"; }
+  function basculer(id, oui) {
+    pris[id] = oui;
+    try { localStorage.setItem("activites1", JSON.stringify(pris)); } catch (e) {}
+    majActs();
+  }
+  function majActs() {
+    document.querySelectorAll("[data-act]").forEach(function (b) {
+      var oui = pris[b.dataset.act];
+      if (b.type === "checkbox") { b.checked = oui; return; }
+      b.setAttribute("aria-pressed", oui);
+      b.textContent = oui ? "✓ Dans mon budget" : "+ Ajouter à mon budget";
+    });
+    JOURS.forEach(function (j, i) {
+      var s = 0;
+      j.creneaux.forEach(function (c) { if (c[2] && pris[c[2]]) s += act(c[2]).prix; });
+      $("jourPrix" + i).textContent = s ? "≈ " + eur(s) + " / pers." : "Rien à payer";
+    });
+    recalc();
+  }
+
   /* ---- Programme ---- */
+  var ICONES = { "Matin": "🌅", "Midi": "🍽️", "Après-midi": "☀️", "Fin d'après-midi": "🌇", "Soir": "🌙", "Nuit": "✨", "Journée": "🧭" };
   html("progIntro", V.programme.intro);
   html("progRappel", V.programme.rappel);
-  html("daysNav", V.programme.jours.map(function (j, i) { return '<button class="day-btn' + (i ? "" : " active") + '" data-i="' + i + '">' + j.court + "</button>"; }).join(""));
-  html("daysPanels", V.programme.jours.map(function (j, i) {
-    return '<div class="day-panel' + (i ? "" : " active") + '"><h3>' + j.titre + '</h3><div class="d">' + j.date + '</div><div class="timeline">' +
-      j.creneaux.map(function (c) { return '<div class="slot' + (c[0] === "En option" ? " opt" : "") + '"><b>' + c[0] + "</b><span>" + c[1] + "</span></div>"; }).join("") +
-      "</div></div>";
+  html("daysNav", JOURS.map(function (j, i) {
+    return '<button type="button" class="jour-btn" data-i="' + i + '"><img src="' + esc(j.photo) + '" alt="" loading="lazy"><span><b>' + j.court + "</b>" + j.titre + "</span></button>";
   }).join(""));
-  $("daysNav").addEventListener("click", function (e) {
-    var b = e.target.closest(".day-btn"); if (!b) return;
-    document.querySelectorAll(".day-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
-    document.querySelectorAll(".day-panel").forEach(function (p, i) { p.classList.toggle("active", String(i) === b.dataset.i); });
+  html("daysPanels", JOURS.map(function (j, i) {
+    return '<article class="jour" hidden><header><img src="' + esc(j.photo) + '" alt="" loading="lazy"><div><p>' + j.date + "</p><h3>" + j.titre + '</h3><span class="jour-prix" id="jourPrix' + i + '"></span></div></header><ol>' +
+      j.creneaux.map(function (c) {
+        var a = c[2] && act(c[2]);
+        return "<li><b>" + (ICONES[c[0]] || "") + " " + c[0] + "</b><p>" + c[1] + "</p>" + (a ?
+          '<div class="etape-act"><img src="' + esc(a.photo) + '" alt="' + esc(a.nom) + '" loading="lazy"><div><h4>' + a.nom + "</h4><p><b>" + prixAct(a) + "</b>" + (a.coche ? "" : " · en option") + " · " + lienAct(a) + "</p>" +
+          (a.prix ? '<button type="button" class="ajout" data-act="' + a.id + '"></button>' : "") + "</div></div>" : "") + "</li>";
+      }).join("") + '</ol><footer><button type="button" data-pas="-1"' + (i ? "" : " disabled") + '>← Jour précédent</button><button type="button" data-pas="1"' + (i < JOURS.length - 1 ? "" : " disabled") + ">Jour suivant →</button></footer></article>";
+  }).join(""));
+  var jour = 0;
+  function voirJour(i) {
+    jour = Math.max(0, Math.min(JOURS.length - 1, i));
+    document.querySelectorAll(".jour").forEach(function (p, k) { p.hidden = k !== jour; });
+    document.querySelectorAll(".jour-btn").forEach(function (b, k) {
+      b.setAttribute("aria-pressed", k === jour);
+      if (k === jour) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - 40, behavior: "smooth" });
+    });
+  }
+  $("daysNav").addEventListener("click", function (e) { var b = e.target.closest(".jour-btn"); if (b) voirJour(+b.dataset.i); });
+  $("daysPanels").addEventListener("click", function (e) {
+    var p = e.target.closest("[data-pas]"), a = e.target.closest(".ajout");
+    if (p) { voirJour(jour + +p.dataset.pas); $("daysNav").scrollIntoView({ behavior: "smooth" }); }
+    if (a) basculer(a.dataset.act, !pris[a.dataset.act]);
   });
+  /* Glisser à gauche ou à droite sur téléphone */
+  var x0 = null, y0 = 0;
+  $("daysPanels").addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  $("daysPanels").addEventListener("touchend", function (e) {
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) voirJour(jour + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  voirJour(0);
 
   /* ---- Activités ---- */
-  html("actListe", V.activites.liste.map(function (a) {
-    return "<span><h3>" + a.nom + "</h3><p>" + a.texte + "</p></span>";
+  html("actListe", ACTS.map(function (a) {
+    return '<span><img src="' + esc(a.photo) + '" alt="' + esc(a.nom) + '" loading="lazy"><h3>' + a.nom + "</h3><p>" + a.texte + "</p><p><b>" + prixAct(a) + "</b>" + (a.coche ? "" : " · en option") + "</p><p>" + lienAct(a) + "</p></span>";
   }).join(""));
+  html("actNote", V.activites.note);
 
   /* ---- Vols ---- */
   html("volsIntro", V.vols.intro);
@@ -239,14 +292,15 @@
   html("bVilla", VILLAS.map(function (v, i) { return v.dispo ? '<option value="' + i + '">' + esc(v.nom) + " (" + v.max + " max)</option>" : ""; }).join("") || '<option value="0">Aucune villa disponible</option>');
   options("bVol", VOLS);
   html("budgetNote", V.budget.note);
-  html("bActs", V.activites.liste.map(function (a, i) {
-    return '<label><span><input type="checkbox" data-i="' + i + '"' + (a.coche ? " checked" : "") + ">" + a.nom + "</span><b>" + (a.prix ? "≈ " + eur(a.prix) : "gratuit") + "</b></label>";
+  html("bActs", ACTS.map(function (a) {
+    return '<label><span><input type="checkbox" data-act="' + a.id + '">' + a.nom + "</span><b>" + prixAct(a) + "</b></label>";
   }).join(""));
+  $("bActs").addEventListener("change", function (e) { basculer(e.target.dataset.act, e.target.checked); });
   function recalc() {
     var n = Math.max(1, Math.floor(+$("bPers").value) || 1);
     var v = VILLAS[$("bVilla").value], t = tarif(v, n), trop = n > v.max, f = VOLS[$("bVol").value];
     var villa = t.prix / n, vol = f[1], act = 0;
-    document.querySelectorAll("#bActs input:checked").forEach(function (x) { act += V.activites.liste[x.dataset.i].prix; });
+    ACTS.forEach(function (a) { if (pris[a.id]) act += a.prix; });
     $("l1").textContent = "Villa · " + v.nom; $("b1").textContent = trop ? "—" : eur(villa);
     $("b2").textContent = eur(vol);
     $("b3").textContent = $("bActTotal").textContent = eur(act);
@@ -258,7 +312,7 @@
   $("bVilla").addEventListener("change", choisirVilla);
   document.querySelector(".budget-card").addEventListener("input", recalc);
   document.querySelector(".budget-card").addEventListener("change", recalc);
-  choisirVilla();
+  choisirVilla(); majActs();
   $("villaListe").addEventListener("click", function (e) {
     if (!e.target.closest(".lien-budget")) return;
     $("bVilla").value = cartes.indexOf(e.target.closest(".villa-card")); choisirVilla();
