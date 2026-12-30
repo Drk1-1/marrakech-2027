@@ -148,25 +148,25 @@ window.VOYAGE = {
       { court: "Sam 8", titre: "Plongée dans la médina", date: "Samedi 8 mai", photo: "https://cdn.getyourguide.com/img/tour/495f4774b13a48d8d7a141537425194eae9c3c97e8840244bd0a5dea9992e3bf.jpg/148.jpg", creneaux: [
         ["Matin", "Grasse matinée et long petit-déjeuner."],
         ["Après-midi", "On se perd dans les souks : épices, lanternes, cuir et babouches. On s'entraîne à négocier.", "souks"],
-        ["Soir", "Coucher de soleil et dîner sur un toit, face à la Koutoubia.", "rooftop"],
-        ["Nuit", "Balade sur la place : musiciens, conteurs, grillades et jus frais.", "jemaa"]
+        ["Fin d'après-midi", "Coucher de soleil sur la place : musiciens, conteurs et jus frais.", "jemaa"],
+        ["Soir", "Dîner marocain avec musiciens et danseurs, on vient nous chercher à la villa.", "diner"]
       ]},
       { court: "Dim 9", titre: "Couleurs et farniente", date: "Dimanche 9 mai", photo: "https://cdn.getyourguide.com/img/tour/2bdd5704b794f49d325c0dc75b310f9e0b6d3c75f15687051bb1ab3bb01087cb.jpg/148.jpg", creneaux: [
         ["Matin", "Dès 10 h : le jardin bleu et ses cactus géants, puis le musée Yves Saint Laurent juste à côté. Et un café dans le quartier Guéliz.", "majorelle"],
         ["Après-midi", "Piscine, transats, sieste, musique. Rien d'autre au programme."],
         ["Soir", "On cuisine ensemble à la villa, puis jeux et playlist."]
       ]},
-      { court: "Lun 10", titre: "Bol d'air dans l'Atlas", date: "Lundi 10 mai", photo: "https://cdn.getyourguide.com/img/tour/612d928d479d47f2c67a2d89ec0efabc0d00d580fe09a3e4dfc4cab781483693.png/148.jpg", creneaux: [
+      { court: "Lun 10", titre: "Bol d'air dans l'Atlas", date: "Lundi 10 mai", photo: "https://cdn.getyourguide.com/img/tour/c3bc9f1f3f36cf58c6ffe26a4f51e917064ebcc3d1ec55faa7b7571c7695e4b1.png/148.jpg", creneaux: [
         ["Journée", "Départ vers 8 h avec un chauffeur et un guide : villages berbères, rando jusqu'aux cascades et déjeuner compris.", "ourika"],
         ["Soir", "Retour à Marrakech et soirée tranquille."]
       ]},
-      { court: "Mar 11", titre: "Quad et piscine", date: "Mardi 11 mai", photo: "https://cdn.getyourguide.com/img/tour/940dc729361b56380c7962d6957cbf6c38127b3feb05ebf3f1771bcf7cc00b51.png/148.jpg", creneaux: [
-        ["Midi", "Balade en quad entre les palmiers et les dunes, avec une pause thé.", "quad"],
-        ["Après-midi", "Temps libre : piscine, sieste ou shopping."],
+      { court: "Mar 11", titre: "Quad et piscine", date: "Mardi 11 mai", photo: "https://cdn.getyourguide.com/img/tour/6295f0e9e79ece7a.jpeg/148.jpg", creneaux: [
+        ["Midi", "Balade en quad entre la palmeraie et le désert de Jbilat.", "quad"],
+        ["Après-midi", "Temps libre à la piscine, ou hammam et massage pour ceux qui veulent.", "hammam"],
         ["Soir", "Grand barbecue à la villa."]
       ]},
       { court: "Mer 12", titre: "Nuit dans le désert", date: "Mercredi 12 mai", photo: "https://cdn.getyourguide.com/img/tour/37c83354dc9f221d372aa1001f9977850b078f5edb4ac4325e0f5606b7e7e813.jpg/148.jpg", creneaux: [
-        ["Matin", "Matinée tranquille, on prépare un petit sac pour la nuit."],
+        ["Matin", "Matinée tranquille, ou vol en montgolfière au lever du soleil pour les lève-tôt.", "montgolfiere"],
         ["Après-midi", "Départ vers 14 h pour le désert d'Agafay : coucher de soleil, dîner, spectacle de feu, puis nuit au camp.", "agafay"]
       ]},
       { court: "Jeu 13", titre: "Dernière soirée", date: "Jeudi 13 mai", photo: "img/idee-reste.jpg", creneaux: [
@@ -182,25 +182,29 @@ window.VOYAGE = {
   },
 
   /* ---------- Activités ----------
-     prix = par personne, relevé pour les dates du voyage (0 = gratuit). 50 € maximum.
+     prix = par personne, relevé pour les dates du voyage (0 = gratuit). avis = nombre d'avis GetYourGuide (offre la plus commentée).
      coche = comptée par défaut dans le budget. Photos : GetYourGuide. */
   activites: {
     note: "Prix par personne pour les dates du voyage, sur GetYourGuide et la billetterie officielle du Jardin Majorelle. Ils peuvent changer.",
     liste: [
-      { id: "souks", nom: "Souks de la médina", texte: "Ruelles, épices, artisans : le cœur de Marrakech.", prix: 0, coche: true, bouton: "Avec un guide : 22 €",
-        photo: "https://cdn.getyourguide.com/img/tour/495f4774b13a48d8d7a141537425194eae9c3c97e8840244bd0a5dea9992e3bf.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-3-heures-de-visite-des-souks-colores-t296415/" },
-      { id: "jemaa", nom: "Place Jemaa el-Fna le soir", texte: "Stands, musiciens, conteurs : la place s'anime à la nuit.", prix: 0, coche: true, bouton: "Tour street food : 30 €",
-        photo: "https://cdn.getyourguide.com/img/tour/671045b2595af7b0.jpeg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-visite-guidee-nocturne-speciale-street-food-t348096/" },
-      { id: "rooftop", nom: "Dîner sur un rooftop", texte: "Dîner et DJ face à la Koutoubia, boissons en plus.", prix: 22, coche: true,
-        photo: "https://cdn.getyourguide.com/img/tour/27902bb06208da6e8ade920468bf219088ac36faedb53184df0fdfd072b14151.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-diner-sur-le-toit-avec-vue-sur-la-koutoubia-t936722/" },
+      { id: "souks", nom: "Souks de la médina", texte: "Ruelles, épices, artisans : le cœur de Marrakech.", prix: 0, coche: true, avis: "8 926", bouton: "Visite guidée : 13 €",
+        photo: "https://cdn.getyourguide.com/img/tour/495f4774b13a48d8d7a141537425194eae9c3c97e8840244bd0a5dea9992e3bf.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-palais-bahia-tombeaux-saadiens-souk-et-visite-de-la-medina-t500020/" },
+      { id: "jemaa", nom: "Place Jemaa el-Fna le soir", texte: "Stands, musiciens, conteurs : la place s'anime à la nuit.", prix: 0, coche: true, avis: "4 745", bouton: "Tour street food en anglais : 29 €",
+        photo: "https://cdn.getyourguide.com/img/tour/671045b2595af7b0.jpeg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-visite-culinaire-avec-un-guide-regional-t490970/" },
+      { id: "diner", nom: "Dîner-spectacle Dar Essalam", texte: "Dîner marocain, musiciens, danseurs et transport. Boissons en plus.", prix: 29, coche: true, avis: "5 499",
+        photo: "https://cdn.getyourguide.com/img/tour/5fae1d4cae52e1755d1fb16d90e75d06272c6323a9290940492728c3561c4190.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-diner-spectacle-au-restaurant-dar-essalam-t658574/" },
       { id: "majorelle", nom: "Jardin Majorelle et musée YSL", texte: "Billet combiné : le jardin bleu, le musée berbère et le musée Yves Saint Laurent.", prix: 33, coche: true, bouton: "Billetterie officielle",
         photo: "https://cdn.getyourguide.com/img/tour/2bdd5704b794f49d325c0dc75b310f9e0b6d3c75f15687051bb1ab3bb01087cb.jpg/148.jpg", lien: "https://tickets.jardinmajorelle.com/" },
-      { id: "ourika", nom: "Vallée de l'Ourika", texte: "Transport, guide, rando aux cascades et déjeuner compris.", prix: 21, coche: true,
-        photo: "https://cdn.getyourguide.com/img/tour/612d928d479d47f2c67a2d89ec0efabc0d00d580fe09a3e4dfc4cab781483693.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-montagnes-de-l-atlas-cascades-vallee-de-l-ourika-dejeuner-t573305/" },
-      { id: "quad", nom: "Quad à la Palmeraie", texte: "Balade en quad avec guide et pause thé.", prix: 19, coche: false,
-        photo: "https://cdn.getyourguide.com/img/tour/940dc729361b56380c7962d6957cbf6c38127b3feb05ebf3f1771bcf7cc00b51.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-dunes-de-la-palmeraie-balade-en-quad-avec-the-t605290/" },
-      { id: "agafay", nom: "Nuit dans le désert d'Agafay", texte: "Transport, dîner, spectacle, lit en tente partagée et petit-déjeuner.", prix: 45, coche: true,
-        photo: "https://cdn.getyourguide.com/img/tour/37c83354dc9f221d372aa1001f9977850b078f5edb4ac4325e0f5606b7e7e813.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-retraite-dans-le-desert-d-agafay-tente-diner-spectacle-et-piscine-t441388/" }
+      { id: "ourika", nom: "Vallée de l'Ourika", texte: "Transport, guide, rando aux cascades et déjeuner compris.", prix: 39, coche: true, avis: "29 437",
+        photo: "https://cdn.getyourguide.com/img/tour/c3bc9f1f3f36cf58c6ffe26a4f51e917064ebcc3d1ec55faa7b7571c7695e4b1.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-cascades-de-l-ourika-montagnes-de-l-atlas-guide-dejeuner-t646065/" },
+      { id: "quad", nom: "Quad à la Palmeraie", texte: "Palmeraie et désert de Jbilat, avec un moniteur.", prix: 17, coche: false, avis: "14 288",
+        photo: "https://cdn.getyourguide.com/img/tour/6295f0e9e79ece7a.jpeg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/activite-quad-a-marrakech-oasis-des-palmiers-et-desert-de-jbilat-t458610/" },
+      { id: "agafay", nom: "Nuit dans le désert d'Agafay", texte: "Transport, dîner, spectacle, lit en tente partagée et petit-déjeuner.", prix: 45, coche: true, avis: "7 219",
+        photo: "https://cdn.getyourguide.com/img/tour/37c83354dc9f221d372aa1001f9977850b078f5edb4ac4325e0f5606b7e7e813.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-retraite-dans-le-desert-d-agafay-tente-diner-spectacle-et-piscine-t441388/" },
+      { id: "hammam", nom: "Hammam et massage", texte: "Gommage au savon noir 45 min et massage à l'huile d'argan 45 min.", prix: 43, coche: false, avis: "4 555",
+        photo: "https://cdn.getyourguide.com/img/tour/f00192ad079bacc753aec7d3481c0fb0c208270c44ad940b5c1e23b79b7470b8.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-l-experience-du-hammam-traditionnel-marocain-t498427/" },
+      { id: "montgolfiere", nom: "Vol en montgolfière", texte: "Au lever du soleil, avec petit-déjeuner berbère et transport.", prix: 83, coche: false, avis: "18 434",
+        photo: "https://cdn.getyourguide.com/img/tour/f4c57fcc36a35d89538182fbef53bc68e3f16a20c4c0307d436268f6a0e702a0.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-vol-en-montgolfiere-petit-dejeuner-berbere-et-certificat-t743273/" }
     ]
   },
 
