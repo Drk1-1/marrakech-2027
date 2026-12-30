@@ -36,7 +36,7 @@ window.VOYAGE = {
       { titre: "La villa",  texte: "Piscine, terrasse, de la place pour tout le monde. On rentre toujours au même endroit.", photo: "img/idee-villa.jpg" },
       { titre: "La médina", texte: "Les souks, les rooftops, la place Jemaa el-Fna le soir. Le vrai Marrakech.", photo: "img/idee-medina.jpg" },
       { titre: "Le désert", texte: "Une nuit à Agafay, sous les étoiles, avec le dîner servi au camp. Transport organisé depuis la villa.", photo: "img/idee-desert.jpg" },
-      { titre: "Le reste",  texte: "Hammam, jardin Majorelle, vallée de l'Ourika. Et des journées tranquilles à la piscine.", photo: "img/idee-reste.jpg" }
+      { titre: "Le reste",  texte: "Jardin Majorelle, vallée de l'Ourika, quad. Et des journées tranquilles à la piscine.", photo: "img/idee-reste.jpg" }
     ]
   },
 
@@ -135,73 +135,72 @@ window.VOYAGE = {
   },
 
   /* ---------- Programme ----------
-     Un créneau nommé "En option" s'affiche dans une autre couleur. */
+     Chaque moment : [quand, texte, id de l'activité (facultatif)]. Le prix et la photo viennent de la liste des activités. */
   programme: {
-    intro: "Huit jours entre souks, piscine, montagne et désert : de quoi tout voir sans jamais courir.",
+    intro: "Choisis un jour, regarde ce qu'on fait, et ajoute les activités qui te tentent à ton budget.",
     rappel: "<b>Rien n'est figé.</b> C'est une proposition : chacun fait ce qu'il veut, et on s'adapte à la météo et aux envies.",
     jours: [
-      { court: "Ven 7", titre: "On pose les valises", date: "Vendredi 7 mai", creneaux: [
-        ["Journée", "Arrivées échelonnées à Marrakech-Ménara. Les premiers font les courses pour la semaine : fruits, pain, thé à la menthe, de quoi tenir les apéros."],
-        ["Fin d'après-midi", "Découverte de la villa, choix des chambres, premier plongeon. On sent déjà la chaleur douce de mai et l'odeur des orangers."],
-        ["Soir", "Dîner simple à la villa, tous autour de la table pour la première fois, et on traîne au bord de la piscine sous les étoiles."]
+      { court: "Ven 7", titre: "On pose les valises", date: "Vendredi 7 mai", photo: "img/villa-izia.jpg", creneaux: [
+        ["Journée", "Arrivée à Marrakech. Les premiers font les courses pour la semaine."],
+        ["Fin d'après-midi", "Découverte de la villa, choix des chambres et premier plongeon."],
+        ["Soir", "Dîner à la villa, puis soirée au bord de la piscine."]
       ]},
-      { court: "Sam 8", titre: "Plongée dans la médina", date: "Samedi 8 mai", creneaux: [
-        ["Matin", "Grasse matinée et long petit-déjeuner : msemmen, miel, jus d'orange pressé."],
-        ["Après-midi", "Direction la médina : on se perd dans les souks, entre épices, lanternes, cuir et babouches. On s'entraîne à négocier, sans se presser, et on fait une pause thé dans un café caché."],
-        ["Fin d'après-midi", "Coucher de soleil depuis un rooftop, pendant que la place Jemaa el-Fna s'allume en contrebas."],
-        ["Soir", "Dîner sur la terrasse, puis balade sur la place : musiciens gnaoua, conteurs, stands de grillades et jus frais."]
+      { court: "Sam 8", titre: "Plongée dans la médina", date: "Samedi 8 mai", photo: "https://cdn.getyourguide.com/img/tour/495f4774b13a48d8d7a141537425194eae9c3c97e8840244bd0a5dea9992e3bf.jpg/148.jpg", creneaux: [
+        ["Matin", "Grasse matinée et long petit-déjeuner."],
+        ["Après-midi", "On se perd dans les souks : épices, lanternes, cuir et babouches. On s'entraîne à négocier.", "souks"],
+        ["Soir", "Coucher de soleil et dîner sur un toit, face à la Koutoubia.", "rooftop"],
+        ["Nuit", "Balade sur la place : musiciens, conteurs, grillades et jus frais.", "jemaa"]
       ]},
-      { court: "Dim 9", titre: "Couleurs et farniente", date: "Dimanche 9 mai", creneaux: [
-        ["Matin", "Jardin Majorelle tôt, avant la foule : le bleu électrique, les cactus géants, le calme. Puis café et boutiques dans le quartier Guéliz."],
-        ["Après-midi", "Retour à la villa : piscine, transats, sieste, musique. Rien d'autre au programme."],
-        ["Soir", "Soirée à la villa : on cuisine ensemble, jeux, playlist et longues discussions."]
+      { court: "Dim 9", titre: "Couleurs et farniente", date: "Dimanche 9 mai", photo: "https://cdn.getyourguide.com/img/tour/2bdd5704b794f49d325c0dc75b310f9e0b6d3c75f15687051bb1ab3bb01087cb.jpg/148.jpg", creneaux: [
+        ["Matin", "Le bleu électrique et les cactus géants, tôt pour éviter la foule. Puis café dans le quartier Guéliz.", "majorelle"],
+        ["Après-midi", "Piscine, transats, sieste, musique. Rien d'autre au programme."],
+        ["Soir", "On cuisine ensemble à la villa, puis jeux et playlist."]
       ]},
-      { court: "Lun 10", titre: "Bol d'air dans l'Atlas", date: "Lundi 10 mai", creneaux: [
-        ["Matin", "Un chauffeur vient nous chercher à la villa pour la vallée de l'Ourika (environ 1 h). La route grimpe, les villages berbères apparaissent, l'air devient frais."],
-        ["Midi", "Déjeuner les pieds presque dans la rivière : tajine sur une terrasse au bord de l'eau."],
-        ["Après-midi", "Petite rando vers les cascades, pour ceux qui veulent. Les autres profitent de la rivière à l'ombre."],
-        ["En option", "Accrobranche et tyroliennes au pied de l'Atlas, pour les plus aventureux."],
-        ["Soir", "Retour à Marrakech et dîner en ville."]
+      { court: "Lun 10", titre: "Bol d'air dans l'Atlas", date: "Lundi 10 mai", photo: "https://cdn.getyourguide.com/img/tour/612d928d479d47f2c67a2d89ec0efabc0d00d580fe09a3e4dfc4cab781483693.png/148.jpg", creneaux: [
+        ["Journée", "Départ vers 8 h avec un chauffeur et un guide : villages berbères, rando jusqu'aux cascades et déjeuner compris.", "ourika"],
+        ["Soir", "Retour à Marrakech et soirée tranquille."]
       ]},
-      { court: "Mar 11", titre: "Hammam et douceur", date: "Mardi 11 mai", creneaux: [
-        ["Matin", "Hammam en petits groupes : vapeur, gommage au savon noir, massage. On en ressort tout neuf."],
-        ["Après-midi", "Temps libre : piscine, shopping, ou une deuxième tournée dans les souks pour ceux qui n'ont pas fini leurs achats."],
-        ["Soir", "Grand barbecue à la villa : brochettes, salades marocaines, et la soirée qui s'étire."]
+      { court: "Mar 11", titre: "Quad et piscine", date: "Mardi 11 mai", photo: "https://cdn.getyourguide.com/img/tour/940dc729361b56380c7962d6957cbf6c38127b3feb05ebf3f1771bcf7cc00b51.png/148.jpg", creneaux: [
+        ["Midi", "Balade en quad entre les palmiers et les dunes, avec une pause thé.", "quad"],
+        ["Après-midi", "Temps libre : piscine, sieste ou shopping."],
+        ["Soir", "Grand barbecue à la villa."]
       ]},
-      { court: "Mer 12", titre: "Nuit dans le désert", date: "Mercredi 12 mai", creneaux: [
-        ["Matin", "Matinée tranquille à la villa, on prépare un petit sac pour la nuit."],
-        ["Après-midi", "Transfert organisé vers le désert d'Agafay (environ 45 min) : un paysage lunaire de collines de pierre, avec l'Atlas en toile de fond."],
-        ["En option", "Quad ou balade à dos de dromadaire avant le coucher du soleil."],
-        ["Soir", "Coucher de soleil sur les dunes de pierre, dîner au camp, feu, musique, puis une nuit sous tente avec un ciel plein d'étoiles."]
+      { court: "Mer 12", titre: "Nuit dans le désert", date: "Mercredi 12 mai", photo: "https://cdn.getyourguide.com/img/tour/37c83354dc9f221d372aa1001f9977850b078f5edb4ac4325e0f5606b7e7e813.jpg/148.jpg", creneaux: [
+        ["Matin", "Matinée tranquille, on prépare un petit sac pour la nuit."],
+        ["Après-midi", "Départ vers 14 h pour le désert d'Agafay : coucher de soleil, dîner, spectacle de feu, puis nuit au camp.", "agafay"]
       ]},
-      { court: "Jeu 13", titre: "Dernière soirée", date: "Jeudi 13 mai", creneaux: [
-        ["Matin", "Lever de soleil sur le désert pour les courageux, petit-déjeuner au camp, puis transfert retour à la villa et plongeon."],
-        ["Après-midi", "Derniers souvenirs dans la médina : épices, céramiques, un tapis pour les plus motivés."],
-        ["Soir", "Un bon restaurant tous ensemble, puis dernière soirée à la villa : photos, souvenirs et un dernier bain de minuit."]
+      { court: "Jeu 13", titre: "Dernière soirée", date: "Jeudi 13 mai", photo: "img/idee-reste.jpg", creneaux: [
+        ["Matin", "Lever de soleil et petit-déjeuner au camp, puis retour à la villa."],
+        ["Après-midi", "Derniers souvenirs dans la médina."],
+        ["Soir", "Un bon restaurant tous ensemble et un dernier bain de minuit."]
       ]},
-      { court: "Ven 14", titre: "Retour", date: "Vendredi 14 mai", creneaux: [
+      { court: "Ven 14", titre: "Retour", date: "Vendredi 14 mai", photo: "img/hero.jpg", creneaux: [
         ["Matin", "Petit-déjeuner, rangement de la villa et remise des clés."],
-        ["Journée", "Vols échelonnés. On repart bronzés, avec des épices plein la valise et l'envie de revenir."]
+        ["Journée", "Vols retour, avec des épices plein la valise."]
       ]}
     ]
   },
 
   /* ---------- Activités ----------
-     tiktok = mots de la recherche TikTok. prix = estimation par personne (0 = gratuit).
-     coche = cochée par défaut dans le budget. */
+     prix = par personne, relevé pour les dates du voyage (0 = gratuit). 50 € maximum.
+     coche = comptée par défaut dans le budget. Photos : GetYourGuide. */
   activites: {
-    intro: "",
-    note: "",
+    note: "Prix par personne pour les dates du voyage, sur GetYourGuide et la billetterie officielle du Jardin Majorelle. Ils peuvent changer. Photos : GetYourGuide.",
     liste: [
-      { nom: "Souks de la médina", texte: "Ruelles, épices, artisans : le cœur de Marrakech.",prix: 0, coche: true },
-      { nom: "Place Jemaa el-Fna le soir", texte: "Stands, musiciens, conteurs : la place s'anime à la nuit.",prix: 0, coche: true },
-      { nom: "Dîner sur un rooftop", texte: "Vue sur la médina au coucher du soleil.",prix: 30, coche: true },
-      { nom: "Jardin Majorelle", texte: "Le bleu Majorelle, les cactus et le quartier Guéliz.",prix: 17, coche: true },
-      { nom: "Vallée de l'Ourika", texte: "Montagne, cascades et air frais, en excursion avec chauffeur.",prix: 30, coche: true },
-      { nom: "Hammam et spa", texte: "Gommage au savon noir et détente en petits groupes.",prix: 40, coche: true },
-      { nom: "Désert d'Agafay", texte: "Transfert, coucher de soleil, dîner et nuit sous tente.",prix: 90, coche: true },
-      { nom: "Quad ou dromadaire à Agafay", texte: "En option, avant le dîner au camp.",prix: 40, coche: false },
-      { nom: "Accrobranche dans l'Atlas", texte: "Parcours dans les arbres et tyroliennes au pied de l'Atlas.",prix: 35, coche: false }
+      { id: "souks", nom: "Souks de la médina", texte: "Ruelles, épices, artisans : le cœur de Marrakech.", prix: 0, coche: true, bouton: "Avec un guide : 22 €",
+        photo: "https://cdn.getyourguide.com/img/tour/495f4774b13a48d8d7a141537425194eae9c3c97e8840244bd0a5dea9992e3bf.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-3-heures-de-visite-des-souks-colores-t296415/" },
+      { id: "jemaa", nom: "Place Jemaa el-Fna le soir", texte: "Stands, musiciens, conteurs : la place s'anime à la nuit.", prix: 0, coche: true, bouton: "Tour street food : 30 €",
+        photo: "https://cdn.getyourguide.com/img/tour/671045b2595af7b0.jpeg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-visite-guidee-nocturne-speciale-street-food-t348096/" },
+      { id: "rooftop", nom: "Dîner sur un rooftop", texte: "Dîner et DJ face à la Koutoubia, boissons en plus.", prix: 22, coche: true,
+        photo: "https://cdn.getyourguide.com/img/tour/27902bb06208da6e8ade920468bf219088ac36faedb53184df0fdfd072b14151.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-diner-sur-le-toit-avec-vue-sur-la-koutoubia-t936722/" },
+      { id: "majorelle", nom: "Jardin Majorelle", texte: "Le jardin bleu. Billet à prendre sur le site officiel.", prix: 17, coche: true, bouton: "Billetterie officielle",
+        photo: "https://cdn.getyourguide.com/img/tour/2bdd5704b794f49d325c0dc75b310f9e0b6d3c75f15687051bb1ab3bb01087cb.jpg/148.jpg", lien: "https://tickets.jardinmajorelle.com/" },
+      { id: "ourika", nom: "Vallée de l'Ourika", texte: "Transport, guide, rando aux cascades et déjeuner compris.", prix: 21, coche: true,
+        photo: "https://cdn.getyourguide.com/img/tour/612d928d479d47f2c67a2d89ec0efabc0d00d580fe09a3e4dfc4cab781483693.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-montagnes-de-l-atlas-cascades-vallee-de-l-ourika-dejeuner-t573305/" },
+      { id: "quad", nom: "Quad à la Palmeraie", texte: "Balade en quad avec guide et pause thé.", prix: 19, coche: false,
+        photo: "https://cdn.getyourguide.com/img/tour/940dc729361b56380c7962d6957cbf6c38127b3feb05ebf3f1771bcf7cc00b51.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-dunes-de-la-palmeraie-balade-en-quad-avec-the-t605290/" },
+      { id: "agafay", nom: "Nuit dans le désert d'Agafay", texte: "Transport, dîner, spectacle, lit en tente partagée et petit-déjeuner.", prix: 45, coche: true,
+        photo: "https://cdn.getyourguide.com/img/tour/37c83354dc9f221d372aa1001f9977850b078f5edb4ac4325e0f5606b7e7e813.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-retraite-dans-le-desert-d-agafay-tente-diner-spectacle-et-piscine-t441388/" }
     ]
   },
 
