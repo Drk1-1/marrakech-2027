@@ -185,7 +185,7 @@ window.VOYAGE = {
      prix = par personne, relevé pour les dates du voyage (0 = gratuit). 50 € maximum.
      coche = comptée par défaut dans le budget. Photos : GetYourGuide. */
   activites: {
-    note: "Prix par personne pour les dates du voyage, sur GetYourGuide et la billetterie officielle du Jardin Majorelle. Ils peuvent changer. Photos : GetYourGuide.",
+    note: "Prix par personne pour les dates du voyage, sur GetYourGuide et la billetterie officielle du Jardin Majorelle. Ils peuvent changer.",
     liste: [
       { id: "souks", nom: "Souks de la médina", texte: "Ruelles, épices, artisans : le cœur de Marrakech.", prix: 0, coche: true, bouton: "Avec un guide : 22 €",
         photo: "https://cdn.getyourguide.com/img/tour/495f4774b13a48d8d7a141537425194eae9c3c97e8840244bd0a5dea9992e3bf.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-3-heures-de-visite-des-souks-colores-t296415/" },
