@@ -20,6 +20,9 @@
     var plus = Object.keys(v.tarifs).filter(function (n) { return n > 12; }).map(function (n) { return eur(v.tarifs[n]) + " à " + n; });
     v.groupes.push(["Plus de 12", v.max <= 12 ? "❌ " + v.max + " max" : "✅ " + (plus.join(" · ") || v.max + " max")]);
   });
+  /* Les villas indisponibles ne sont pas affichées ; elles reviennent si elles se libèrent */
+  var libres = V.villas.liste.filter(function (v) { return v.dispo; });
+  if (libres.length) V.villas.liste = libres;
   V.vols.liste.forEach(function (v) { if (v.id in P.vols) v.prix = P.vols[v.id]; });
   V.vols.liste = V.vols.liste.filter(function (v) { return v.prix; }).sort(function (a, b) { return a.prix - b.prix; });
 
