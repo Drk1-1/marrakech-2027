@@ -59,6 +59,7 @@ body.en-pause>#pause{display:block;position:fixed;inset:0;overflow:hidden;text-a
   function phrase() { el("pausePhrase").style.opacity = 0; setTimeout(function () { el("pausePhrase").textContent = PHRASES[n++ % PHRASES.length]; el("pausePhrase").style.opacity = 1; }, 500); }
   function temps() {
     if (!ferme) return;
+    if (fin === Infinity) { el("pauseRetour").textContent = "On revient très vite 🌴"; return; }
     var s = Math.max(0, Math.round((fin - Date.now()) / 1000));
     el("pauseRetour").textContent = s ? "Réouverture dans " + Math.floor(s / 60) + " min " + ("0" + s % 60).slice(-2) : "On rouvre les portes…";
     if (!s) voir();
@@ -66,11 +67,13 @@ body.en-pause>#pause{display:block;position:fixed;inset:0;overflow:hidden;text-a
   var minuterie;
   function voir() {
     clearTimeout(minuterie);
-    fetch("etat.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (e) {
-      var t = Date.now(), f = !!e.jusqua && t < Date.parse(e.jusqua) && (!e.de || t >= Date.parse(e.de));
+    function lire(u) { return fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }); }
+    /* bloque.json : fermeture à la main, sans heure de fin */
+    Promise.all([lire("etat.json"), lire("bloque.json").catch(function () { return {}; })]).then(function (l) {
+      var e = l[0], main = l[1].bloque === true, t = Date.now(), f = main || !!e.jusqua && t < Date.parse(e.jusqua) && (!e.de || t >= Date.parse(e.de));
       if (ferme && !f) { location.reload(); return; }
       if (f && !ferme) phrase();
-      ferme = f; fin = Date.parse(e.jusqua); document.body.classList.toggle("en-pause", f); temps();
+      ferme = f; fin = main ? Infinity : Date.parse(e.jusqua); document.body.classList.toggle("en-pause", f); temps();
     }).catch(function () {}).then(function () { minuterie = setTimeout(voir, 15000); });
   }
   setInterval(temps, 1000); setInterval(function () { if (ferme) phrase(); }, 5000);
