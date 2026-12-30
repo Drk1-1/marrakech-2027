@@ -335,3 +335,50 @@ details summary{cursor:pointer;color:var(--blue);font-weight:600;padding:10px 0}
   #actListe > span{padding:12px 18px;border-radius:20px}
   .puces span{flex-basis:100%}
 }
+
+/* ===== Programme en photos ===== */
+#daysNav{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 14px;margin:18px -4px 8px;scroll-snap-type:x proximity}
+.jour-btn{position:relative;flex:1 0 112px;height:150px;border:3px solid transparent;border-radius:18px;overflow:hidden;padding:0;cursor:pointer;scroll-snap-align:start;background:var(--blue-deep);font:inherit;opacity:.82}
+.jour-btn img{position:absolute;inset:0}
+.jour-btn span{position:absolute;inset:auto 0 0;padding:34px 10px 10px;text-align:left;color:#fff;font-size:.8rem;line-height:1.25;background:linear-gradient(transparent,rgba(15,30,45,.9))}
+.jour-btn b{display:block;font-size:1.05rem}
+.jour-btn[aria-pressed=true]{border-color:var(--terracotta);opacity:1}
+.jour{background:var(--white);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);animation:apparait .35s ease}
+@keyframes apparait{from{opacity:0;transform:translateY(8px)}}
+.jour header{position:relative;height:260px;background:var(--blue-deep)}
+.jour header img{position:absolute;inset:0}
+.jour header div{position:absolute;inset:auto 0 0;padding:60px 26px 20px;color:#fff;background:linear-gradient(transparent,rgba(15,30,45,.88))}
+.jour header h3{font-size:1.7rem;margin:2px 0 8px;color:#fff}
+.jour-prix{display:inline-block;background:var(--white);color:var(--terracotta-dark);font-weight:700;border-radius:999px;padding:4px 14px;font-size:.88rem}
+.jour ol{list-style:none;padding:24px 26px 6px}
+.jour li{padding:0 0 22px 20px;border-left:2px solid var(--sand-dark)}
+.jour li>b{color:var(--blue-deep)}
+.jour li>p{color:var(--ink-soft);margin-top:2px}
+.etape-act{display:flex;gap:16px;align-items:center;margin-top:12px;padding:12px;border-radius:18px;background:var(--sand)}
+.etape-act img{width:150px;height:110px;border-radius:12px;flex:none}
+.etape-act h4{font-size:1.02rem;color:var(--ink)}
+.etape-act p{font-size:.92rem;margin:3px 0 8px}
+.etape-act a,#actListe a{color:var(--blue)}
+.ajout{min-height:42px;padding:8px 16px;border-radius:999px;border:2px solid var(--terracotta-dark);background:var(--white);color:var(--terracotta-dark);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.ajout[aria-pressed=true]{background:#15703a;border-color:#15703a;color:#fff}
+.jour footer{display:flex;justify-content:space-between;gap:10px;padding:0 26px 24px}
+.jour footer button{min-height:44px;border:none;background:none;font:inherit;font-weight:600;color:var(--blue);cursor:pointer}
+.jour footer button:disabled{visibility:hidden}
+#actListe > span{padding:0 0 18px;overflow:hidden}
+#actListe img{height:150px;margin-bottom:14px}
+#actListe h3,#actListe p{padding:0 18px}
+#actListe p{margin-top:4px}
+#actNote{margin-top:16px}
+@media (max-width:700px){
+  .jour-btn{flex-basis:112px;height:128px}
+  .jour header{height:210px}
+  .jour header div{padding:50px 18px 16px}
+  .jour ol{padding:20px 18px 4px}
+  .jour footer{padding:0 18px 18px}
+  .etape-act{align-items:flex-start;gap:12px}
+  .etape-act img{width:92px;height:92px}
+  #actListe{grid-template-columns:1fr 1fr}
+  #actListe > span{padding:0 0 14px}
+  #actListe img{height:105px;margin-bottom:10px}
+  #actListe h3,#actListe p{padding:0 12px}
+}
