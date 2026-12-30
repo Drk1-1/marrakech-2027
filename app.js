@@ -245,7 +245,7 @@
       j.creneaux.map(function (c) {
         var a = c[2] && act(c[2]);
         return "<li><b>" + (ICONES[c[0]] || "") + " " + c[0] + "</b><p>" + c[1] + "</p>" + (a ?
-          '<div class="etape-act"><img src="' + esc(a.photo) + '" alt="' + esc(a.nom) + '" loading="lazy"><div><h4>' + a.nom + "</h4><p><b>" + prixAct(a) + "</b>" + (a.coche ? "" : " · en option") + " · " + lienAct(a) + "</p>" +
+          '<div class="etape-act"><img src="' + esc(a.photo) + '" alt="' + esc(a.nom) + '" loading="lazy"><div><h4>' + a.nom + "</h4><p><b>" + prixAct(a) + "</b>" + (a.coche ? "" : " · en option") + (a.avis ? " · ⭐ " + a.avis + " avis" : "") + " · " + lienAct(a) + "</p>" +
           (a.prix ? '<button type="button" class="ajout" data-act="' + a.id + '"></button>' : "") + "</div></div>" : "") + "</li>";
       }).join("") + '</ol><footer><button type="button" data-pas="-1"' + (i ? "" : " disabled") + '>← Jour précédent</button><button type="button" data-pas="1"' + (i < JOURS.length - 1 ? "" : " disabled") + ">Jour suivant →</button></footer></article>";
   }).join(""));
@@ -275,7 +275,7 @@
 
   /* ---- Activités ---- */
   html("actListe", ACTS.map(function (a) {
-    return '<span><img src="' + esc(a.photo) + '" alt="' + esc(a.nom) + '" loading="lazy"><h3>' + a.nom + "</h3><p>" + a.texte + "</p><p><b>" + prixAct(a) + "</b>" + (a.coche ? "" : " · en option") + "</p><p>" + lienAct(a) + "</p></span>";
+    return '<span><img src="' + esc(a.photo) + '" alt="' + esc(a.nom) + '" loading="lazy"><h3>' + a.nom + "</h3><p>" + a.texte + "</p><p><b>" + prixAct(a) + "</b>" + (a.coche ? "" : " · en option") + (a.avis ? "<br>⭐ " + a.avis + " avis" : "") + "</p><p>" + lienAct(a) + "</p></span>";
   }).join(""));
   html("actNote", V.activites.note);
 
