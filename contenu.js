@@ -152,7 +152,7 @@ window.VOYAGE = {
         ["Nuit", "Balade sur la place : musiciens, conteurs, grillades et jus frais.", "jemaa"]
       ]},
       { court: "Dim 9", titre: "Couleurs et farniente", date: "Dimanche 9 mai", photo: "https://cdn.getyourguide.com/img/tour/2bdd5704b794f49d325c0dc75b310f9e0b6d3c75f15687051bb1ab3bb01087cb.jpg/148.jpg", creneaux: [
-        ["Matin", "Le bleu électrique et les cactus géants, tôt pour éviter la foule. Puis café dans le quartier Guéliz.", "majorelle"],
+        ["Matin", "Dès 10 h : le jardin bleu et ses cactus géants, puis le musée Yves Saint Laurent juste à côté. Et un café dans le quartier Guéliz.", "majorelle"],
         ["Après-midi", "Piscine, transats, sieste, musique. Rien d'autre au programme."],
         ["Soir", "On cuisine ensemble à la villa, puis jeux et playlist."]
       ]},
@@ -193,7 +193,7 @@ window.VOYAGE = {
         photo: "https://cdn.getyourguide.com/img/tour/671045b2595af7b0.jpeg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-visite-guidee-nocturne-speciale-street-food-t348096/" },
       { id: "rooftop", nom: "Dîner sur un rooftop", texte: "Dîner et DJ face à la Koutoubia, boissons en plus.", prix: 22, coche: true,
         photo: "https://cdn.getyourguide.com/img/tour/27902bb06208da6e8ade920468bf219088ac36faedb53184df0fdfd072b14151.jpg/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-diner-sur-le-toit-avec-vue-sur-la-koutoubia-t936722/" },
-      { id: "majorelle", nom: "Jardin Majorelle", texte: "Le jardin bleu. Billet à prendre sur le site officiel.", prix: 17, coche: true, bouton: "Billetterie officielle",
+      { id: "majorelle", nom: "Jardin Majorelle et musée YSL", texte: "Billet combiné : le jardin bleu, le musée berbère et le musée Yves Saint Laurent.", prix: 33, coche: true, bouton: "Billetterie officielle",
         photo: "https://cdn.getyourguide.com/img/tour/2bdd5704b794f49d325c0dc75b310f9e0b6d3c75f15687051bb1ab3bb01087cb.jpg/148.jpg", lien: "https://tickets.jardinmajorelle.com/" },
       { id: "ourika", nom: "Vallée de l'Ourika", texte: "Transport, guide, rando aux cascades et déjeuner compris.", prix: 21, coche: true,
         photo: "https://cdn.getyourguide.com/img/tour/612d928d479d47f2c67a2d89ec0efabc0d00d580fe09a3e4dfc4cab781483693.png/148.jpg", lien: "https://www.getyourguide.com/fr-fr/marrakech-l208/marrakech-montagnes-de-l-atlas-cascades-vallee-de-l-ourika-dejeuner-t573305/" },
