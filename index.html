@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://drk1-1.github.io/marrakech-2027/img/hero.jpg">
 <meta name="theme-color" content="#0f2f49">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <!-- Ce fichier ne contient que la structure. Tout le contenu est dans contenu.js -->
@@ -60,10 +60,11 @@
 <section id="programme"><div class="wrap">
   <h2>Programme</h2><p class="lead" id="progIntro"></p>
   <div class="villa-note" id="progRappel"></div>
-  <div class="days" id="daysNav"></div>
+  <div id="daysNav" role="group" aria-label="Choisir un jour"></div>
   <div id="daysPanels"></div>
   <h3 class="sous-titre" id="activites">Les activités</h3>
   <div class="act-grid" id="actListe"></div>
+  <p class="note" id="actNote"></p>
 </div></section>
 
 <section id="vols" style="background:var(--white)"><div class="wrap">
@@ -111,7 +112,7 @@
 </div></section>
 
 <script src="prix.js"></script>
-<script src="contenu.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="contenu.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
