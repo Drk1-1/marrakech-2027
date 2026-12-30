@@ -17,6 +17,66 @@
 <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
+<!-- Écran « mise à jour en cours » : affiché entre les heures "de" et "jusqua" de etat.json -->
+<style>
+#pause{display:none}
+body.en-pause{overflow:hidden}
+body.en-pause>*:not(#pause){display:none!important}
+body.en-pause>#pause{display:block;position:fixed;inset:0;overflow:hidden;text-align:center;color:#fffdf8;font-family:'Helvetica Neue',Arial,sans-serif;background:linear-gradient(#0f2f49 0,#5b3f55 38%,#c1623d 68%,#e8b56b 100%)}
+#pause .texte{position:relative;z-index:3;padding:13vh 26px 0;animation:arrive 1s ease both}
+#pause h1{font-family:Georgia,serif;font-size:clamp(1.9rem,7vw,3rem);margin-bottom:14px}
+#pause p{max-width:430px;margin:0 auto 12px;line-height:1.55;font-size:1.1rem}
+#pause .phrase{min-height:3.2em;transition:opacity .5s}
+#pause .retour{display:inline-block;background:rgba(255,253,248,.18);border-radius:999px;padding:9px 20px;font-weight:700}
+#pause .soleil{position:absolute;left:50%;bottom:20vh;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:#ffd98a;box-shadow:0 0 70px 30px rgba(255,217,138,.55);animation:leve 6s ease-in-out infinite alternate}
+#pause .etoile{position:absolute;font-size:1rem;animation:brille 2.6s ease-in-out infinite}
+#pause .dune{position:absolute;left:-30%;width:160%;border-radius:50% 50% 0 0/100% 100% 0 0}
+#pause .d1{bottom:0;height:27vh;background:#b5552f;animation:vague 9s ease-in-out infinite alternate}
+#pause .d2{bottom:0;height:17vh;background:#7d3820;z-index:2;animation:vague 7s ease-in-out infinite alternate-reverse}
+#pause .caravane{position:absolute;bottom:14.5vh;right:0;z-index:1;white-space:nowrap;font-size:3.4rem;animation:traverse 17s linear infinite}
+#pause .caravane span{display:inline-block;margin:0 5px;animation:pas .8s ease-in-out infinite alternate}
+#pause .caravane span:nth-child(2){animation-delay:.25s}#pause .caravane span:nth-child(3){animation-delay:.5s;font-size:2.3rem}
+@keyframes traverse{from{transform:translateX(100%)}to{transform:translateX(-100vw)}}
+@keyframes pas{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-9px) rotate(4deg)}}
+@keyframes leve{from{transform:translateY(24px)}to{transform:translateY(-24px)}}
+@keyframes vague{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes brille{50%{opacity:.15;transform:scale(.6)}}
+@keyframes arrive{from{opacity:0;transform:translateY(20px)}}
+@media (prefers-reduced-motion:reduce){#pause *{animation:none!important}#pause .caravane{right:50%;transform:translateX(50%)}}
+</style>
+<div id="pause"><span class="etoile" style="left:12%;top:7%">✨</span><span class="etoile" style="left:80%;top:5%;animation-delay:.8s">✨</span><span class="etoile" style="left:62%;top:9%;animation-delay:1.5s">⭐</span><span class="etoile" style="left:30%;top:4%;animation-delay:2s">⭐</span>
+<div class="texte"><h1>On se refait une beauté&nbsp;!</h1><p class="phrase" id="pausePhrase"></p><p class="retour" id="pauseRetour"></p></div>
+<div class="soleil"></div><div class="dune d1"></div><div class="caravane"><span>🐪</span><span>🐪</span><span>🐪</span></div><div class="dune d2"></div></div>
+<script>
+(function () {
+  var ferme = false, fin = 0, n = 0, PHRASES = [
+    "Notre caravane traverse le désert pour rapporter les derniers prix 🐪",
+    "On gonfle les bouées et on fait chauffer la piscine 🏊",
+    "On négocie les épices au souk, ça prend un peu de temps 🌶️",
+    "Le thé à la menthe infuse, installe-toi 🍵",
+    "On compte les étoiles au-dessus d'Agafay ✨"];
+  function el(i) { return document.getElementById(i); }
+  function phrase() { el("pausePhrase").style.opacity = 0; setTimeout(function () { el("pausePhrase").textContent = PHRASES[n++ % PHRASES.length]; el("pausePhrase").style.opacity = 1; }, 500); }
+  function temps() {
+    if (!ferme) return;
+    var s = Math.max(0, Math.round((fin - Date.now()) / 1000));
+    el("pauseRetour").textContent = s ? "Réouverture dans " + Math.floor(s / 60) + " min " + ("0" + s % 60).slice(-2) : "On rouvre les portes…";
+    if (!s) voir();
+  }
+  var minuterie;
+  function voir() {
+    clearTimeout(minuterie);
+    fetch("etat.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (e) {
+      var t = Date.now(), f = !!e.jusqua && t < Date.parse(e.jusqua) && (!e.de || t >= Date.parse(e.de));
+      if (ferme && !f) { location.reload(); return; }
+      if (f && !ferme) phrase();
+      ferme = f; fin = Date.parse(e.jusqua); document.body.classList.toggle("en-pause", f); temps();
+    }).catch(function () {}).then(function () { minuterie = setTimeout(voir, 15000); });
+  }
+  setInterval(temps, 1000); setInterval(function () { if (ferme) phrase(); }, 5000);
+  voir();
+})();
+</script>
 <!-- Ce fichier ne contient que la structure. Tout le contenu est dans contenu.js -->
 
 <header class="hero" id="top">
@@ -111,8 +171,8 @@
   <div id="rsvpForm"></div>
 </div></section>
 
-<script src="prix.js"></script>
-<script src="contenu.js?v=11"></script>
-<script src="app.js?v=10"></script>
+<script>document.write('<script src="prix.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
+<script src="contenu.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
